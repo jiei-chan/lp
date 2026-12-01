@@ -1,0 +1,103 @@
+<!-- ========== SCIENCE ========== -->
+<section class="science">
+  <div class="wrap">
+    <div class="section-eyebrow">— Brain Science</div>
+    <h2 class="section-title">
+      なぜ <span class="gradient">映像で覚えると</span><br class="mb-br">
+      <span class="title-accent">忘れない</span>のか。
+    </h2>
+    <p class="section-lead">
+      文字だけの暗記は、脳の言語野にしか情報を刻みません。<br>
+      しかし映像・音・感情を伴った記憶は、脳の複数領域に同時に記録される。<br>
+      これが「エピソード記憶」と呼ばれる、最も忘れにくい記憶の形です。
+    </p>
+
+    <div class="science-grid">
+      <div class="brain-vis">
+        <svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Single channel vs multi-channel encoding">
+          <defs>
+            <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0066ff"/>
+              <stop offset="100%" stop-color="#7c5cff"/>
+            </linearGradient>
+            <linearGradient id="grayGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#c8c8c8"/>
+              <stop offset="100%" stop-color="#999999"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Panels -->
+          <rect x="10" y="10" width="170" height="240" rx="14" fill="#f5f5f7" stroke="#e5e5ea" stroke-width="1"/>
+          <rect x="220" y="10" width="170" height="240" rx="14" fill="#f0f4ff" stroke="#d6e3ff" stroke-width="1"/>
+
+          <!-- LEFT: Single channel -->
+          <text x="95" y="38" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#666" text-anchor="middle" letter-spacing="2.5">SINGLE CHANNEL</text>
+          <text x="95" y="58" font-family="system-ui, sans-serif" font-size="11" fill="#888" text-anchor="middle">文字のみで符号化</text>
+
+          <circle cx="95" cy="140" r="28" fill="url(#grayGrad)" stroke="#888" stroke-width="1.5"/>
+          <text x="95" y="144" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="white" text-anchor="middle">言語</text>
+
+          <text x="95" y="212" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#888" text-anchor="middle">1</text>
+          <text x="95" y="232" font-family="system-ui, sans-serif" font-size="10" fill="#999" text-anchor="middle">符号化チャネル</text>
+
+          <!-- RIGHT: Multi-channel -->
+          <text x="305" y="38" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#0066ff" text-anchor="middle" letter-spacing="2.5">MULTI-CHANNEL</text>
+          <text x="305" y="58" font-family="system-ui, sans-serif" font-size="11" fill="#0066ff" text-anchor="middle">映像 + 音 + 文脈で符号化</text>
+
+          <!-- Connection lines (drawn first, behind nodes) -->
+          <g stroke="#0066ff" stroke-width="1.2" opacity="0.45">
+            <line x1="305" y1="140" x2="260" y2="105"/>
+            <line x1="305" y1="140" x2="350" y2="105"/>
+            <line x1="305" y1="140" x2="258" y2="178"/>
+            <line x1="305" y1="140" x2="352" y2="178"/>
+          </g>
+
+          <!-- Central concept node -->
+          <circle cx="305" cy="140" r="24" fill="url(#blueGrad)"/>
+          <text x="305" y="144" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="white" text-anchor="middle">概念</text>
+
+          <!-- Channel nodes -->
+          <circle cx="260" cy="105" r="16" fill="#0066ff"/>
+          <text x="260" y="109" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="white" text-anchor="middle">視覚</text>
+
+          <circle cx="350" cy="105" r="16" fill="#00b4ff"/>
+          <text x="350" y="109" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="white" text-anchor="middle">音声</text>
+
+          <circle cx="258" cy="178" r="16" fill="#7c5cff"/>
+          <text x="258" y="182" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="white" text-anchor="middle">感情</text>
+
+          <circle cx="352" cy="178" r="16" fill="#5b21b6"/>
+          <text x="352" y="182" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="white" text-anchor="middle">文脈</text>
+
+          <text x="305" y="212" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#0066ff" text-anchor="middle">5+</text>
+          <text x="305" y="232" font-family="system-ui, sans-serif" font-size="10" fill="#0066ff" text-anchor="middle">符号化チャネル</text>
+
+          <!-- Caption -->
+          <text x="200" y="280" font-family="system-ui, sans-serif" font-size="11" fill="#444" text-anchor="middle">チャネルが増えるほど、想起の手がかりが多くなる</text>
+
+          <!-- Source -->
+          <text x="200" y="305" font-family="Inter, system-ui, sans-serif" font-size="9" font-style="italic" fill="#888" text-anchor="middle">Based on: Paivio (1971) Dual Coding Theory · Mayer (2009) Multimedia Learning</text>
+        </svg>
+        <div class="brain-vis-label">— Encoding Pathway Comparison</div>
+      </div>
+
+      <div class="science-points">
+        <div class="sci-point">
+          <div class="sci-num">01</div>
+          <h3>デュアルコーディング理論</h3>
+          <p>人間の脳は「言語情報」と「映像情報」を別々のチャネルで処理する ─ これは認知心理学者 Allan Paivio が提唱したデュアルコーディング理論。両チャネルで同時に符号化された情報は、片方だけよりも多くの想起手がかりを持つことが、半世紀以上にわたる研究で繰り返し示されています。</p>
+        </div>
+        <div class="sci-point">
+          <div class="sci-num">02</div>
+          <h3>エピソード記憶 × 海馬</h3>
+          <p>「いつ・どこで・どんな気持ちで」という文脈を伴う記憶は、海馬を介して長期記憶へと移行しやすい。importの映像は意図的に物語性と感情を組み込み、エピソード化された記憶を形成します。</p>
+        </div>
+        <div class="sci-point">
+          <div class="sci-num">03</div>
+          <h3>画像優位性効果</h3>
+          <p>同じ情報でも、文字よりも視覚イメージで提示された方が長期記憶に残りやすい ─ Picture Superiority Effect として50年以上にわたり繰り返し検証されてきた認知現象です。importは単語を映像化することで、この効果を学習設計の中核に据えています。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

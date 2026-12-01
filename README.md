@@ -50,6 +50,7 @@ node scripts/build-variants.js          # 各 <name>.html を再生成
 node scripts/build-variants.js --check  # 生成物が最新か検査
 ```
 
+- 通常版で省いた単語帳比較・脳科学・学習方法の補足は、対応する派生ページ用に `scripts/variant-sections/` に保持する。
 - 定義は `scripts/variants.config.js`（見出し・セクションの並び・カードの並び）。`<name>.html` は生成物なので直接編集しない。
 - **`index.html` を直したら（価格・締切・計測など）必ず再生成する。** 再生成しないと派生ページだけ古い価格のまま残る。
 - 購入リンクの `lp_page` にページのパス（`/toeic` など）が入るので、Shopify側でページ別に成果を分けられる。
@@ -70,7 +71,7 @@ HERO_KEY_COPY="映像で忘れない" node scripts/verify-mobile-hero.js http://
 - 自動切替は `node scripts/build-pages.js` が出力するPages Workerで動く。Pythonの静的サーバーや従来のVercel設定では動かない。`home: 'index'` にすると通常版固定、`'blackfriday'` にするとセール版固定に戻せる。仮値・不正な期間・古い生成HTMLはビルドエラーになる。
 - `/` を切り替えている間、`verify-price-ladder.js` などトップの価格を前提にした検査は期待値が変わる。
 - 本番のドメイン以外（Cloudflare のプレビューやローカル）では、開始日時より前でもセール中の表示（11,980円・カウントダウン）になる（`salePreviewBeforeStart`）。本番のドメインでは開始日時どおりに切り替わる。
-- 表示を軽くする処理（`optimizeMedia`）：`images/webp/` の WebP を使い、ヒーロー以外の画像と中身プレビューの動画は画面に近づくまで読み込まない。`images/` の PNG / JPEG を追加・差し替えたら `python3 scripts/tools/make-webp.py` を実行して `images/webp/` をコミットする（要 Pillow。Cloudflare のビルドでは実行されない）。
+- 通常版・派生版ともに、画像はHTMLからWebPを参照し、冒頭画像を優先して読み込む。本文の画像は遅延読み込みし、プレビュー動画は表示中に再生する。`images/` の PNG / JPEG を追加・差し替えたら `python3 scripts/tools/make-webp.py` を実行し、HTMLの参照先を対応するWebPに合わせる（要 Pillow。Cloudflare のビルドでは実行されない）。
 - スマホでは上部の固定ヘッダーを出さない。スマホのファーストビュー検査は `MOBILE_NAV=none node scripts/verify-mobile-hero.js <URL>/blackfriday` で実行する。
 
 自動切替・価格・カウントダウンの検証と公開前確認は [Black Friday引き継ぎ](docs/black-friday-readiness.md) を参照。LPの価格設定はShopifyの商品価格を更新しない。

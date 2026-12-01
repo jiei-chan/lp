@@ -104,6 +104,7 @@ async function check(page, now, label) {
         await check(page, boundary + 1000, `${width}: after boundary`);
         assert.deepEqual(errors, [], 'No browser script errors');
         console.log(`OK ${width}px ${boundary === start ? 'start' : 'end'}: price, all timers, live transition, CTA, overflow`);
+        await page.unrouteAll({ behavior: 'wait' });
         await context.close();
       }
     }

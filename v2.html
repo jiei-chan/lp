@@ -347,7 +347,7 @@ body.sale-mode-regular .final-price-card .price-row{justify-content: center}
   }
   .hero-bg{
     position: absolute;
-    inset: 0;
+    inset: clamp(0px, calc(190px - 40vw), 62px) 0 0;
     z-index: 0;
   }
   .hero-bg img{
@@ -714,96 +714,32 @@ body.sale-mode-regular .final-price-card .price-row{justify-content: center}
 
 /* ========== WHAT IS INSIDE — VIDEO PREVIEW CARDS ========== */
 .inside{
-  background: var(--ink-2);
-  padding: 72px 24px;
-  border-bottom: 1px solid rgba(255,255,255,0.06);
-  color: white;
+  background: #fff;
+  color: var(--ink);
+  padding: 96px 24px;
 }
 .inside-inner{
-  max-width: 1120px;
+  max-width: 1000px;
   margin: 0 auto;
 }
-.inside-header{
-  text-align: center;
-  margin-bottom: 36px;
-}
-.inside-label{
-  font-family: var(--en);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.25em;
-  color: var(--accent);
-  text-transform: uppercase;
-}
-.inside-label .small{
-  display: block;
-  margin-top: 10px;
-  font-size: 18px;
-  font-weight: 700;
-  color: white;
-  letter-spacing: -0.01em;
-  text-transform: none;
-  font-family: var(--jp);
-}
+.inside-header{margin-bottom: 48px}
+.inside-title{font-size: clamp(30px, 4.2vw, 54px); font-weight: 900; line-height: 1.2}
+.inside-lead{margin-top: 16px; font-size: 18px; color: var(--text-soft)}
 .inside-products{
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  max-width: 880px;
-  margin: 0 auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
 }
-.inside-product{
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 18px;
-  padding: 12px;
-  overflow: hidden;
-  cursor: pointer;
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-  display: block;
-  text-decoration: none;
-  color: inherit;
-}
-.inside-product:hover{
-  transform: translateY(-3px);
-}
-
-/* Color themes — match the bundle product cards */
-.inside-product.theme-blue{
-  background:
-    radial-gradient(ellipse at top right, rgba(255, 255, 255, 0.12) 0%, transparent 55%),
-    linear-gradient(160deg, #1a7aff 0%, #0066ff 45%, #0046b8 100%);
-  border-color: rgba(0, 102, 255, 0.55);
-}
-.inside-product.theme-blue:hover{
-  box-shadow: 0 12px 32px rgba(0, 102, 255, 0.32);
-}
-.inside-product.theme-purple{
-  background:
-    radial-gradient(ellipse at top right, rgba(255, 255, 255, 0.14) 0%, transparent 55%),
-    linear-gradient(160deg, #9555f7 0%, #7c3aed 45%, #5b21b6 100%);
-  border-color: rgba(124, 58, 237, 0.55);
-}
-.inside-product.theme-purple:hover{
-  box-shadow: 0 12px 32px rgba(124, 58, 237, 0.32);
-}
-.inside-product.theme-gold{
-  background:
-    radial-gradient(ellipse at top right, rgba(255, 238, 179, 0.08) 0%, transparent 55%),
-    linear-gradient(160deg, #986500 0%, #815305 48%, #583100 100%);
-  border-color: rgba(189, 133, 25, 0.7);
-}
-.inside-product.theme-gold:hover{
-  box-shadow: 0 12px 32px rgba(129, 83, 5, 0.5);
-}
-
+.inside-product{cursor: pointer; transition: transform 0.25s ease}
+.inside-product:hover{transform: translateY(-3px)}
 .inside-video-wrap{
   position: relative;
   aspect-ratio: 9 / 16;
-  border-radius: 12px;
+  border-radius: 28px;
   overflow: hidden;
   background: #000;
-  margin-bottom: 12px;
+  margin-bottom: 18px;
+  box-shadow: 0 18px 48px rgba(10, 22, 40, 0.14);
 }
 .inside-video{
   width: 100%;
@@ -836,23 +772,9 @@ body.sale-mode-regular .final-price-card .price-row{justify-content: center}
 .inside-tap-hint{
   white-space: nowrap;
 }
-.inside-meta{
-  padding: 4px 6px 6px;
-  text-align: center;
-}
-.inside-meta .name{
-  font-family: var(--en);
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: white;
-}
-.inside-meta .desc{
-  font-size: 11px;
-  color: rgba(255,255,255,0.78);
-  margin-top: 3px;
-}
-.inside-meta .desc-line{display: block}
+.inside-meta{padding: 0 2px}
+.inside-meta .name{font-family: var(--en); font-size: 19px; font-weight: 700}
+.inside-meta .desc{margin-top: 4px; font-size: 15px; color: var(--text-soft)}
 
 /* Video lightbox modal */
 .video-modal{
@@ -2752,6 +2674,21 @@ section{padding: 100px 24px}
   background: radial-gradient(ellipse 50% 70% at 50% 55%, rgba(240, 196, 25, 0.08) 0%, transparent 65%);
   pointer-events: none;
 }
+.achievement-stats{
+  display: flex; justify-content: center; gap: 0;
+  margin: 26px auto 0; padding: 0; list-style: none; max-width: 620px;
+}
+.achievement-stats li{flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 14px}
+.achievement-stats li + li{border-left: 1px solid rgba(255,255,255,0.16)}
+.achievement-stats strong{font-family: var(--en); font-size: 26px; font-weight: 800; line-height: 1.1; color: var(--accent); white-space: nowrap}
+.achievement-stats span{font-size: 12px; color: rgba(255,255,255,0.72); white-space: nowrap}
+@media (max-width: 768px){
+  .achievement-stats{margin-top: 20px}
+  .achievement-stats li{padding: 0 6px}
+  .achievement-stats strong{font-size: 20px}
+  .achievement-stats span{font-size: 10.5px}
+}
+
 .achievement-inner{position: relative}
 .achievement .label{
   font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', sans-serif;
@@ -4037,7 +3974,7 @@ section{padding: 100px 24px}
 }
 
 /* ========== VOICES (BUYERS) ========== */
-.voices{background: var(--bg-soft); padding: 120px 24px}
+.voices{background: white; padding: 120px 24px}
 .voices .section-title{text-align: center}
 .voices .section-eyebrow{justify-content: center; display: inline-flex; margin-left: auto; margin-right: auto}
 .voices .wrap{text-align: center}
@@ -4055,7 +3992,7 @@ section{padding: 100px 24px}
 
 /* Voice card - comment thread style */
 .voice{
-  background: white;
+  background: var(--bg-soft);
   padding: 22px 22px 24px;
   border-radius: 16px;
   border: 1px solid var(--line);
@@ -4157,7 +4094,7 @@ section{padding: 100px 24px}
   font-size: 12.5px;
   color: var(--text-soft);
   font-weight: 600;
-  background: white;
+  background: var(--bg-soft);
   border: 1px solid var(--line);
   border-radius: 100px;
   text-align: left;
@@ -5267,17 +5204,11 @@ body.sale-mode-regular .sticky-cta-panel{
   }
 
   /* ─── WHAT IS INSIDE — video cards ─── */
-  .inside{padding: 48px 20px}
-  .inside-header{margin-bottom: 24px}
-  .inside-label{font-size: 11px; letter-spacing: 0.18em}
-  .inside-label .small{font-size: 16px; margin-top: 8px}
-  .inside-products{
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    max-width: 100%;
-  }
-  .inside-product{padding: 8px; border-radius: 14px}
-  .inside-video-wrap{border-radius: 10px; margin-bottom: 10px}
+  .inside{padding: 56px 20px}
+  .inside-header{margin-bottom: 28px}
+  .inside-lead{margin-top: 10px; font-size: 14px}
+  .inside-products{gap: 10px}
+  .inside-video-wrap{border-radius: 16px; margin-bottom: 10px}
   .inside-video-overlay{
     bottom: auto;
     top: 8px;
@@ -5295,7 +5226,7 @@ body.sale-mode-regular .sticky-cta-panel{
   .inside-tap-hint{display: none}
   .inside-meta{padding: 2px 2px 4px}
   .inside-meta .name{font-size: 12px; line-height: 1.2}
-  .inside-meta .desc{font-size: 10px}
+  .inside-meta .desc{font-size: 11px}
   /* Video modal — adjust for mobile */
   .video-modal{padding: 16px}
   .video-modal-frame{max-width: 100%; max-height: calc(100vh - 80px)}
@@ -5569,6 +5500,34 @@ body.sale-mode-regular .sticky-cta-panel{
   }
   .sale-promo picture{aspect-ratio: 9 / 16}
 }
+.bundle-covers{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 2vw, 24px);
+  padding: clamp(22px, 4vw, 48px) clamp(10px, 3vw, 40px);
+}
+.bundle-covers figure{margin: 0; text-align: center}
+.bundle-covers img{width: 100%; aspect-ratio: 1; object-fit: contain}
+.bundle-covers figcaption{color: white; font-weight: 700; font-size: clamp(12px, 1.6vw, 18px)}
+.edition-coverage{background: var(--bg-tint); padding: clamp(56px, 8vw, 96px) 0}
+.edition-coverage .wrap{max-width: 880px}
+.edition-coverage table{width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 28px; background: white}
+.edition-coverage th, .edition-coverage td{
+  border-bottom: 1px solid var(--line); padding: clamp(10px, 2vw, 20px);
+  text-align: left; vertical-align: top; color: var(--text);
+}
+.edition-coverage thead th{background: var(--ink-2); color: white}
+.edition-coverage td small{display: block}
+@media (max-width: 600px){
+  .edition-coverage th, .edition-coverage td{font-size: 13px; overflow-wrap: anywhere}
+}
+@media (max-width: 430px){
+  body:not(.theme-blackfriday) .hero-below{padding-top: 120px}
+}
+@media (max-width: 359px){
+  .btn-anchor-cta{padding-inline: 8px}
+  .btn-final-cta{padding-inline: 32px}
+}
 </style>
 </head>
 <body class="sale-mode-discount-only" data-lp-variant="v2">
@@ -5604,8 +5563,8 @@ body.sale-mode-regular .sticky-cta-panel{
 <!-- ========== HERO (DARK + IMAGE BG) ========== -->
 <section class="hero">
   <picture class="hero-bg">
-    <source media="(max-width: 768px)" srcset="images/hero-mobile.png">
-    <img src="images/hero-pc.png" alt="import" />
+    <source media="(max-width: 768px)" srcset="images/hero-mobile-bf.webp">
+    <img fetchpriority="high" decoding="async" src="images/hero-pc-bf.webp" alt="import" />
   </picture>
   <div class="hero-overlay"></div>
 
@@ -5623,8 +5582,8 @@ body.sale-mode-regular .sticky-cta-panel{
       </p>
 
       <p class="hero-sub desktop-only">
-        脳科学に基づいた「映像×感覚」の記憶設計で、言いたいことが止まらない自分へ。<br>
-        1日10分、スマホだけで完結する英単語学習。
+        句動詞・イディオム・TOEIC頻出語彙を学べる3本の映像教材。<br>
+        アプリ版の先行アクセスは、完全版の購入者限定です。
       </p>
 
       <div class="cta-row desktop-only">
@@ -5669,7 +5628,7 @@ body.sale-mode-regular .sticky-cta-panel{
   </p>
 
   <p class="hero-sub-m">
-    脳科学に基づいた「映像×感覚」の記憶設計で、言いたいことが止まらない自分へ。1日10分、スマホだけで完結する英単語学習。
+    句動詞・イディオム・TOEICの映像教材3本。<br>完全版の購入者は、アプリ版も先に使えます。
   </p>
 
   <div class="cta-row-m">
@@ -5714,6 +5673,11 @@ body.sale-mode-regular .sticky-cta-panel{
       <span class="num plus">+</span>
       <span class="num suffix">人突破！</span>
     </div>
+    <ul class="achievement-stats">
+      <li><strong>200万+</strong><span>SNS総フォロワー</span></li>
+      <li><strong>4億+</strong><span>総再生回数</span></li>
+      <li><strong>190+</strong><span>ユーザーの国数</span></li>
+    </ul>
   </div>
 </section>
 
@@ -5721,16 +5685,14 @@ body.sale-mode-regular .sticky-cta-panel{
 <section class="inside" id="what">
   <div class="inside-inner">
     <div class="inside-header">
-      <div class="inside-label">
-        WHAT IS INSIDE
-        <span class="small">まず中身を30秒で。</span>
-      </div>
+      <h2 class="inside-title">説明より、まず30秒。</h2>
+      <p class="inside-lead">3つの教材はどれも同じ形式。1シーンに1表現、音と一緒に。</p>
     </div>
     <div class="inside-products">
 
       <article class="inside-product theme-blue" data-modal-src="videos/preview-essential-verbs.mp4">
         <div class="inside-video-wrap">
-          <video class="inside-video" autoplay muted loop playsinline preload="metadata" poster="images/poster-essential-verbs.jpg">
+          <video class="inside-video" muted loop playsinline preload="none" poster="images/webp/poster-essential-verbs.webp">
             <source src="videos/preview-essential-verbs.mp4" type="video/mp4">
           </video>
           <div class="inside-video-overlay">
@@ -5743,13 +5705,13 @@ body.sale-mode-regular .sticky-cta-panel{
         </div>
         <div class="inside-meta">
           <div class="name">Essential Verbs</div>
-          <div class="desc">句動詞 400</div>
+          <div class="desc">日常の句動詞</div>
         </div>
       </article>
 
       <article class="inside-product theme-gold" data-modal-src="videos/preview-toeic-vocab.mp4">
         <div class="inside-video-wrap">
-          <video class="inside-video" autoplay muted loop playsinline preload="metadata" poster="images/poster-silver-express.jpg">
+          <video class="inside-video" muted loop playsinline preload="none" poster="images/webp/poster-silver-express.webp">
             <source src="videos/preview-toeic-vocab.mp4" type="video/mp4">
           </video>
           <div class="inside-video-overlay">
@@ -5762,13 +5724,13 @@ body.sale-mode-regular .sticky-cta-panel{
         </div>
         <div class="inside-meta">
           <div class="name">TOEIC® - VOCAB COMPLETE</div>
-          <div class="desc"><span class="desc-line">BASIC → SCORE 600</span><span class="desc-line">いま必要な1,101単語</span></div>
+          <div class="desc"><span class="desc-line">TOEIC 頻出語彙</span></div>
         </div>
       </article>
 
       <article class="inside-product theme-purple" data-modal-src="videos/preview-nativedose.mp4">
         <div class="inside-video-wrap">
-          <video class="inside-video" autoplay muted loop playsinline preload="metadata" poster="images/poster-nativedose.jpg">
+          <video class="inside-video" muted loop playsinline preload="none" poster="images/webp/poster-nativedose.webp">
             <source src="videos/preview-nativedose.mp4" type="video/mp4">
           </video>
           <div class="inside-video-overlay">
@@ -5818,7 +5780,7 @@ body.sale-mode-regular .sticky-cta-panel{
       </div>
       <div class="empathy-header-image">
         <picture>
-          <img src="images/empathy-hero.png" alt="" />
+          <img loading="lazy" decoding="async" src="images/webp/empathy-hero.webp" alt="" />
         </picture>
       </div>
     </div>
@@ -5827,7 +5789,7 @@ body.sale-mode-regular .sticky-cta-panel{
       <article class="bubble bubble-blue">
         <div class="bubble-image">
           <picture>
-            <img src="images/empathy-01.png" alt="" onerror="this.parentElement.parentElement.classList.add('no-image')" />
+            <img loading="lazy" decoding="async" src="images/webp/empathy-01.webp" alt="" onerror="this.parentElement.parentElement.classList.add('no-image')" />
           </picture>
           <div class="bubble-image-fallback"><span>image</span></div>
         </div>
@@ -5840,7 +5802,7 @@ body.sale-mode-regular .sticky-cta-panel{
       <article class="bubble bubble-cyan">
         <div class="bubble-image">
           <picture>
-            <img src="images/empathy-02.png" alt="" onerror="this.parentElement.parentElement.classList.add('no-image')" />
+            <img loading="lazy" decoding="async" src="images/webp/empathy-02.webp" alt="" onerror="this.parentElement.parentElement.classList.add('no-image')" />
           </picture>
           <div class="bubble-image-fallback"><span>image</span></div>
         </div>
@@ -5853,7 +5815,7 @@ body.sale-mode-regular .sticky-cta-panel{
       <article class="bubble bubble-green">
         <div class="bubble-image">
           <picture>
-            <img src="images/empathy-03.png" alt="" onerror="this.parentElement.parentElement.classList.add('no-image')" />
+            <img loading="lazy" decoding="async" src="images/webp/empathy-03.webp" alt="" onerror="this.parentElement.parentElement.classList.add('no-image')" />
           </picture>
           <div class="bubble-image-fallback"><span>image</span></div>
         </div>
@@ -5866,7 +5828,7 @@ body.sale-mode-regular .sticky-cta-panel{
       <article class="bubble bubble-orange">
         <div class="bubble-image">
           <picture>
-            <img src="images/empathy-04.png" alt="" onerror="this.parentElement.parentElement.classList.add('no-image')" />
+            <img loading="lazy" decoding="async" src="images/webp/empathy-04.webp" alt="" onerror="this.parentElement.parentElement.classList.add('no-image')" />
           </picture>
           <div class="bubble-image-fallback"><span>image</span></div>
         </div>
@@ -5879,7 +5841,7 @@ body.sale-mode-regular .sticky-cta-panel{
       <article class="bubble bubble-pink">
         <div class="bubble-image">
           <picture>
-            <img src="images/empathy-05.png" alt="" onerror="this.parentElement.parentElement.classList.add('no-image')" />
+            <img loading="lazy" decoding="async" src="images/webp/empathy-05.webp" alt="" onerror="this.parentElement.parentElement.classList.add('no-image')" />
           </picture>
           <div class="bubble-image-fallback"><span>image</span></div>
         </div>
@@ -5892,7 +5854,7 @@ body.sale-mode-regular .sticky-cta-panel{
       <article class="bubble bubble-skyblue">
         <div class="bubble-image">
           <picture>
-            <img src="images/empathy-06.png" alt="" onerror="this.parentElement.parentElement.classList.add('no-image')" />
+            <img loading="lazy" decoding="async" src="images/webp/empathy-06.webp" alt="" onerror="this.parentElement.parentElement.classList.add('no-image')" />
           </picture>
           <div class="bubble-image-fallback"><span>image</span></div>
         </div>
@@ -5931,7 +5893,7 @@ body.sale-mode-regular .sticky-cta-panel{
         </h3>
         <div class="p3-card-image">
           <picture>
-            <img src="images/problem-01.png" alt="文字暗記の問題" />
+            <img loading="lazy" decoding="async" src="images/webp/problem-01.webp" alt="文字暗記の問題" />
           </picture>
         </div>
         <p class="p3-card-body">
@@ -5960,7 +5922,7 @@ body.sale-mode-regular .sticky-cta-panel{
         </h3>
         <div class="p3-card-image">
           <picture>
-            <img src="images/problem-02.png" alt="日本語訳の限界" />
+            <img loading="lazy" decoding="async" src="images/webp/problem-02.webp" alt="日本語訳の限界" />
           </picture>
         </div>
         <p class="p3-card-body">
@@ -5989,7 +5951,7 @@ body.sale-mode-regular .sticky-cta-panel{
         </h3>
         <div class="p3-card-image">
           <picture>
-            <img src="images/problem-03.png" alt="教科書英語のギャップ" />
+            <img loading="lazy" decoding="async" src="images/webp/problem-03.webp" alt="教科書英語のギャップ" />
           </picture>
         </div>
         <p class="p3-card-body">
@@ -6036,7 +5998,7 @@ body.sale-mode-regular .sticky-cta-panel{
       </div>
       <div class="solution-header-image">
         <picture>
-          <img src="images/solution-hero.png" alt="" onerror="this.parentElement.parentElement.classList.add('no-image')" />
+          <img loading="lazy" decoding="async" src="images/webp/solution-hero.webp" alt="" onerror="this.parentElement.parentElement.classList.add('no-image')" />
         </picture>
         <div class="solution-image-fallback">
           <div class="fb-orbs">
@@ -6073,7 +6035,7 @@ body.sale-mode-regular .sticky-cta-panel{
             <div class="good-row">
               <div class="compare-img">
                 <picture>
-                  <img src="images/solution-take-off-new.png" alt="" onerror="this.parentElement.parentElement.classList.add('no-image')" />
+                  <img loading="lazy" decoding="async" src="images/webp/solution-take-off-new.webp" alt="" onerror="this.parentElement.parentElement.classList.add('no-image')" />
                 </picture>
                 <div class="compare-img-fallback"><span>image</span></div>
               </div>
@@ -6097,7 +6059,7 @@ body.sale-mode-regular .sticky-cta-panel{
             <div class="good-row">
               <div class="compare-img">
                 <picture>
-                  <img src="images/solution-shoot-new.png" alt="" onerror="this.parentElement.parentElement.classList.add('no-image')" />
+                  <img loading="lazy" decoding="async" src="images/webp/solution-shoot-new.webp" alt="" onerror="this.parentElement.parentElement.classList.add('no-image')" />
                 </picture>
                 <div class="compare-img-fallback"><span>image</span></div>
               </div>
@@ -6121,7 +6083,7 @@ body.sale-mode-regular .sticky-cta-panel{
             <div class="good-row">
               <div class="compare-img">
                 <picture>
-                  <img src="images/solution-leverage-new.png" alt="" onerror="this.parentElement.parentElement.classList.add('no-image')" />
+                  <img loading="lazy" decoding="async" src="images/webp/solution-leverage-new.webp" alt="" onerror="this.parentElement.parentElement.classList.add('no-image')" />
                 </picture>
                 <div class="compare-img-fallback"><span>image</span></div>
               </div>
@@ -6141,7 +6103,7 @@ body.sale-mode-regular .sticky-cta-panel{
           </div>
           <div class="sp-image">
             <picture>
-              <img src="images/solution-point-01.png" alt="" onerror="this.parentElement.parentElement.classList.add('no-image')" />
+              <img loading="lazy" decoding="async" src="images/webp/solution-point-01.webp" alt="" onerror="this.parentElement.parentElement.classList.add('no-image')" />
             </picture>
             <div class="sp-image-fallback"><span>image</span></div>
           </div>
@@ -6155,7 +6117,7 @@ body.sale-mode-regular .sticky-cta-panel{
           </div>
           <div class="sp-image">
             <picture>
-              <img src="images/solution-point-02.png" alt="" onerror="this.parentElement.parentElement.classList.add('no-image')" />
+              <img loading="lazy" decoding="async" src="images/webp/solution-point-02.webp" alt="" onerror="this.parentElement.parentElement.classList.add('no-image')" />
             </picture>
             <div class="sp-image-fallback"><span>image</span></div>
           </div>
@@ -6169,7 +6131,7 @@ body.sale-mode-regular .sticky-cta-panel{
           </div>
           <div class="sp-image">
             <picture>
-              <img src="images/solution-point-03.png" alt="" onerror="this.parentElement.parentElement.classList.add('no-image')" />
+              <img loading="lazy" decoding="async" src="images/webp/solution-point-03.webp" alt="" onerror="this.parentElement.parentElement.classList.add('no-image')" />
             </picture>
             <div class="sp-image-fallback"><span>image</span></div>
           </div>
@@ -6240,12 +6202,11 @@ body.sale-mode-regular .sticky-cta-panel{
     <p class="tb-note">※ 既存の単語帳・アプリを否定するものではありません。学習スタイルや目的に応じて最適なツールを選んでください。</p>
   </div>
 </section>
-
 <!-- ========== AUTHORITY (Boo / import) ========== -->
 <section class="authority">
   <picture class="authority-bg">
-    <source media="(max-width: 900px)" srcset="images/about-mobile.png">
-    <img src="images/about-pc.png" alt="" />
+    <source media="(max-width: 900px)" srcset="images/webp/about-mobile.webp">
+    <img loading="lazy" decoding="async" src="images/webp/about-pc.webp" alt="" />
   </picture>
   <div class="authority-overlay"></div>
 
@@ -6261,7 +6222,7 @@ body.sale-mode-regular .sticky-cta-panel{
       <!-- Image with self-contained globe + pins (mobile only) -->
       <div class="authority-visual mobile-only">
         <picture class="about-img">
-          <img src="images/about-mobile.png" alt="Boo on Instagram @import.boo - watched in 30+ countries" />
+          <img loading="lazy" decoding="async" src="images/webp/about-mobile.webp" alt="Boo on Instagram @import.boo - watched in 30+ countries" />
         </picture>
       </div>
 
@@ -6297,7 +6258,7 @@ body.sale-mode-regular .sticky-cta-panel{
           <a href="https://www.instagram.com/import.boo/" target="_blank" rel="noopener" class="ig-growth-header">
             <div class="ig-avatar">
               <div class="ig-avatar-img-wrap">
-                <img src="images/boo-avatar.png" alt="Boo - @import.boo" />
+                <img loading="lazy" decoding="async" src="images/webp/boo-avatar.webp" alt="Boo - @import.boo" />
               </div>
               <div class="ig-avatar-badge">
                 <svg width="14" height="14" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -6506,11 +6467,7 @@ body.sale-mode-regular .sticky-cta-panel{
 
     <!-- TikTok -->
     <a href="https://www.tiktok.com/@cocolog_03/video/7606607880690683143" target="_blank" rel="noopener" class="inf-card">
-      <div class="inf-thumb">
-        <picture>
-          <img src="images/inf-tiktok-01.png" alt="TikTok動画" loading="lazy"
-               onerror="this.parentElement.parentElement.classList.add('no-image')" />
-        </picture>
+      <div class="inf-thumb no-image">
         <div class="inf-thumb-fallback inf-fallback-tiktok">
           <svg width="48" height="48" viewBox="0 0 24 24" fill="white"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43V8.16a8.16 8.16 0 0 0 4.77 1.52V6.23a4.85 4.85 0 0 1-1.84-.54z"/></svg>
         </div>
@@ -6530,11 +6487,7 @@ body.sale-mode-regular .sticky-cta-panel{
 
     <!-- Instagram -->
     <a href="https://www.instagram.com/reel/DX1JpgVRJ7x/" target="_blank" rel="noopener" class="inf-card">
-      <div class="inf-thumb">
-        <picture>
-          <img src="images/inf-instagram-01.png" alt="Instagram Reel" loading="lazy"
-               onerror="this.parentElement.parentElement.classList.add('no-image')" />
-        </picture>
+      <div class="inf-thumb no-image">
         <div class="inf-thumb-fallback inf-fallback-ig">
           <svg width="48" height="48" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
         </div>
@@ -6661,7 +6614,7 @@ body.sale-mode-regular .sticky-cta-panel{
       <span class="gradient">3つの映像教材</span>
     </h2>
     <p class="section-lead" style="margin: 0 auto; text-align: center">
-      それぞれ異なる領域をカバー。3つ揃って初めて、英語の語彙力が「使える」レベルに到達します。
+      3つの映像教材に加えて、完全版ならアプリ版も使えます。アプリ版は単品購入ではまだ使えません。
     </p>
   </div>
 
@@ -6671,7 +6624,7 @@ body.sale-mode-regular .sticky-cta-panel{
     <article class="pcard pcard-purple">
       <div class="pcard-image">
         <picture>
-          <img src="images/product-nativedose.png" alt="NativeDose" onerror="this.parentElement.parentElement.classList.add('no-image')" />
+          <img loading="lazy" decoding="async" src="images/webp/product-nativedose.webp" alt="NativeDose" onerror="this.parentElement.parentElement.classList.add('no-image')" />
         </picture>
         <div class="pcard-image-fallback">
           <div class="pkg pkg-purple">
@@ -6720,14 +6673,15 @@ body.sale-mode-regular .sticky-cta-panel{
     <article class="pcard pcard-gold">
       <div class="pcard-image">
         <picture>
-          <img src="images/product-toeic-vocab.webp" alt="TOEIC® - VOCAB 完全制覇" onerror="this.parentElement.parentElement.classList.add('no-image')" />
+          <img loading="lazy" decoding="async" src="images/product-toeic-vocab-2000.webp" alt="TOEIC® - VOCAB 完全制覇" onerror="this.parentElement.parentElement.classList.add('no-image')" />
         </picture>
         <div class="pcard-bundle-badge">NEW</div>
         <div class="pcard-image-fallback">
           <div class="pkg pkg-gold">
             <div class="pkg-name">TOEIC®<br>VOCAB 完全制覇</div>
             <div class="pkg-tag">Business Words<br>Master Pack</div>
-            <div class="pkg-num">1100</div>
+            <div class="pkg-num">2000+</div>
+            <div class="pkg-tag">アプリ版</div>
             <div class="pkg-brand">import</div>
           </div>
         </div>
@@ -6741,8 +6695,8 @@ body.sale-mode-regular .sticky-cta-panel{
       <div class="pcard-bottom">
         <div class="pcard-stats">
           <div class="stat">
-            <div class="stat-num">1100</div>
-            <div class="stat-label">WORDS</div>
+            <div class="stat-num">2000+</div>
+            <div class="stat-label">WORDS<br>（アプリ版）</div>
           </div>
           <div class="stat">
             <div class="stat-num">初〜上級</div>
@@ -6756,8 +6710,8 @@ body.sale-mode-regular .sticky-cta-panel{
 
         <ul class="pcard-features">
           <li>TOEICの頻出語彙や厄介な多義語をコアイメージで完全理解</li>
-          <li>BASICからSCORE 600までをカバー</li>
-          <li>追加課金なし、SCORE 730以降も近日中に追加予定</li>
+          <li>アプリ版はSCORE 990まで・2,000語以上を掲載</li>
+          <li>ストリーミング版はSCORE 660までをカバー</li>
         </ul>
 
         <div class="pcard-price">
@@ -6771,12 +6725,13 @@ body.sale-mode-regular .sticky-cta-panel{
     <article class="pcard pcard-blue">
       <div class="pcard-image">
         <picture>
-          <img src="images/product-essential.png" alt="Essential Verbs" onerror="this.parentElement.parentElement.classList.add('no-image')" />
+          <img loading="lazy" decoding="async" src="images/product-essential-remastered.webp" alt="Essential Verbs" onerror="this.parentElement.parentElement.classList.add('no-image')" />
         </picture>
         <div class="pcard-image-fallback">
           <div class="pkg pkg-blue">
             <div class="pkg-name">Essential<br>Verbs</div>
-            <div class="pkg-num">400</div>
+            <div class="pkg-num">500</div>
+            <div class="pkg-tag">アプリ版</div>
             <div class="pkg-tag">Remastered</div>
             <div class="pkg-brand">import</div>
           </div>
@@ -6785,14 +6740,14 @@ body.sale-mode-regular .sticky-cta-panel{
       <div class="pcard-top">
         <div class="pcard-label">PRODUCT 01</div>
         <h3 class="pcard-name">Essential<br>Verbs</h3>
-        <p class="pcard-tagline">頻出400句動詞を、<br>映像で完全マスター</p>
+        <p class="pcard-tagline">頻出する句動詞を、<br>映像で完全マスター</p>
       </div>
 
       <div class="pcard-bottom">
         <div class="pcard-stats">
           <div class="stat">
-            <div class="stat-num">400</div>
-            <div class="stat-label">PHRASES</div>
+            <div class="stat-num">500</div>
+            <div class="stat-label">PHRASES<br>（アプリ版）</div>
           </div>
           <div class="stat">
             <div class="stat-num">初・中級</div>
@@ -6805,7 +6760,8 @@ body.sale-mode-regular .sticky-cta-panel{
         </div>
 
         <ul class="pcard-features">
-          <li>日常会話・映画・ビジネスで圧倒的に使われる句動詞400個を、シーンと一緒に体感的に習得</li>
+          <li>日常会話・映画・ビジネスで圧倒的に使われる句動詞を、シーンと一緒に体感的に習得</li>
+          <li>アプリ版は句動詞500・ストリーミング版は400を収録</li>
           <li>1動詞ずつ短尺映像でコアイメージを掴む</li>
           <li>全英語版 Global Edition</li>
         </ul>
@@ -6845,21 +6801,19 @@ body.sale-mode-regular .sticky-cta-panel{
 
     <!-- Complete Bundle hero image (full bleed) -->
     <div class="bundle-hero">
-      <picture>
-        <img src="images/CompleteBundle.png" alt="Complete Edition - Essential Verbs + NativeDose + TOEIC® - VOCAB COMPLETE" onerror="this.parentElement.parentElement.classList.add('no-image')" />
-      </picture>
-      <div class="bundle-hero-fallback">
-        <div class="bundle-product-img bundle-img-blue">
-          <div class="bundle-product-fallback">EV</div>
-        </div>
-        <span class="bundle-plus">+</span>
-        <div class="bundle-product-img bundle-img-purple">
-          <div class="bundle-product-fallback">ND</div>
-        </div>
-        <span class="bundle-plus">+</span>
-        <div class="bundle-product-img bundle-img-teal">
-          <div class="bundle-product-fallback">TVC</div>
-        </div>
+      <div class="bundle-covers">
+        <figure>
+          <img loading="lazy" decoding="async" src="images/product-essential-remastered.webp" alt="" />
+          <figcaption>Essential Verbs</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" decoding="async" src="images/product-toeic-vocab-2000.webp" alt="" />
+          <figcaption>TOEIC® - VOCAB COMPLETE</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" decoding="async" src="images/webp/product-nativedose.webp" alt="" />
+          <figcaption>NativeDose</figcaption>
+        </figure>
       </div>
     </div>
 
@@ -6868,12 +6822,12 @@ body.sale-mode-regular .sticky-cta-panel{
     <h3 class="bundle-title">
       <span class="bundle-title-jp">import 完全版</span>
       <span class="bundle-title-en">Complete Edition</span>
-      <span class="blue">+ 限定特典付き</span>
+      <span class="blue">+ 限定特典・アプリ版 先行アクセス付き</span>
     </h3>
 
     <p class="bundle-sub">
       Essential Verbs、NativeDose、TOEIC® - VOCAB COMPLETE、<br>
-      3つすべての映像教材＋限定特典＋永久アクセス権が、<br>
+      3つすべての映像教材＋アプリ版の先行アクセス＋限定特典＋永久アクセス権が、<br>
       一括で手に入ります。
     </p>
 
@@ -6883,7 +6837,7 @@ body.sale-mode-regular .sticky-cta-panel{
           <div class="item">
             <span class="dot p1"></span>
             <div class="item-text">
-              <span>Essential Verbs（句動詞400）</span>
+              <span>Essential Verbs（句動詞）</span>
             </div>
           </div>
           <div class="num price">¥5,680</div>
@@ -6901,10 +6855,17 @@ body.sale-mode-regular .sticky-cta-panel{
           <div class="item">
             <span class="dot p3"></span>
             <div class="item-text">
-              <span>TOEIC® - VOCAB COMPLETE（TOEIC 1,101単語）</span>
+              <span>TOEIC® - VOCAB COMPLETE（TOEIC頻出語彙）</span>
             </div>
           </div>
           <div class="num price">¥9,680</div>
+        </div>
+        <div class="bundle-row bundle-row-app">
+          <div class="item">
+            <span class="dot p1"></span>
+            <div class="item-text"><span>アプリ版 先行アクセス</span></div>
+          </div>
+          <div class="num">完全版のみ</div>
         </div>
         <div class="bundle-row total">
           <div class="item">単品合計</div>
@@ -6994,7 +6955,7 @@ body.sale-mode-regular .sticky-cta-panel{
 <section class="faq">
   <div class="wrap-narrow">
     <div class="faq-mascot">
-      <img src="images/faq-boo.png" alt="疑問を持つBoo" />
+      <img loading="lazy" decoding="async" src="images/webp/faq-boo.webp" alt="疑問を持つBoo" />
     </div>
     <div class="section-eyebrow">— FAQ</div>
     <h2 class="section-title">よくある質問</h2>
@@ -7036,6 +6997,10 @@ body.sale-mode-regular .sticky-cta-panel{
         <div class="faq-q">サンプルは見られますか?視聴できますか?<span class="marker">+</span></div>
         <div class="faq-a">はい、サンプルをご覧いただけます。<br><br>以下のリンクから、実際の教材の雰囲気をお試しください。<br><br><a href="#what" class="faq-link">▸ サンプルを見る</a></div>
       </div>
+      <div class="faq-item">
+        <div class="faq-q">アプリ版は単品購入でも使えますか?<span class="marker">+</span></div>
+        <div class="faq-a">現在、アプリ版の先行アクセスは完全版をご購入いただいた方のみご利用いただけます。</div>
+      </div>
     </div>
   </div>
 </section>
@@ -7046,8 +7011,8 @@ body.sale-mode-regular .sticky-cta-panel{
   <div class="final-image-area">
     <div class="final-bg-wrap">
       <picture>
-        <source media="(max-width: 768px)" srcset="images/toeic-vo-comp-pack-cta-mobile.png">
-        <img src="images/toeic-vo-comp-pack-cta-pc.png" alt="" />
+        <source media="(max-width: 768px)" srcset="images/final-bf-mobile.webp">
+        <img loading="lazy" decoding="async" src="images/final-bf.webp" alt="" />
       </picture>
       <div class="final-bg-overlay"></div>
     </div>
@@ -7058,7 +7023,7 @@ body.sale-mode-regular .sticky-cta-panel{
         <span class="line accent">英語が「使える」へ。</span>
       </h2>
       <p class="final-sub">
-        新しい英語学習。ここから。
+        完全版にはアプリ版の先行アクセスも含まれます。
       </p>
 
       <div class="final-spacer"></div>
@@ -7847,6 +7812,8 @@ document.querySelectorAll('.faq-item').forEach(item => {
       });
     }, { threshold: 0.25 });
     cards.forEach(card => io.observe(card));
+  } else {
+    cards.forEach(card => card.querySelector('.inside-video')?.play().catch(() => {}));
   }
 
   // Tap card → open modal with that video + sound + controls
