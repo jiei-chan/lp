@@ -20,20 +20,18 @@ const markerKeys = [
   ['HERO BELOW', 'heroBelow'],
   ['ACHIEVEMENT', 'achievement'],
   ['WHAT IS INSIDE', 'inside'],
-  ['AUTHORITY', 'authority'],
   ['EMPATHY', 'empathy'],
   ['PROBLEM 3', 'problem3'],
   ['REAL PROBLEM', 'realProblem'],
-  ['REALIZATION', 'realization'],
   ['SOLUTION', 'solution'],
-  ['TEXTBOOK', 'textbook'],
-  ['SCIENCE', 'science'],
   ['PRODUCTS', 'products'],
+  ['EDITION COVERAGE', 'coverage'],
   ['BUNDLE', 'bundle'],
+  ['AUTHORITY', 'authority'],
   ['COMMUNITY', 'community'],
   ['VOICES', 'voices'],
-  ['FAQ', 'faq'],
   ['FINAL CTA', 'final'],
+  ['FAQ', 'faq'],
   ['FOOTER', 'footer'],
   ['STICKY', 'sticky'],
 ];
@@ -57,6 +55,9 @@ function splitSource(html) {
     const end = i + 1 < markers.length ? markers[i + 1].index : html.length;
     chunks[key] = html.slice(marker.index, end);
   });
+  for (const key of ['realization', 'textbook', 'science']) {
+    chunks[key] = fs.readFileSync(path.join(__dirname, 'variant-sections', key + '.html'), 'utf8');
+  }
   return { head: html.slice(0, markers[0].index), chunks };
 }
 
@@ -199,7 +200,7 @@ function build(name, def, source) {
   }
   if (def.faq) {
     c.faq = reorder(c.faq, /<div class="faq-item">\s*<div class="faq-q">[\s\S]*?<\/div>\s*<div class="faq-a">[\s\S]*?<\/div>\s*<\/div>/g,
-      9, def.faq, at('faq'));
+      10, def.faq, at('faq'));
   }
 
   // --- 最終CTA ---
@@ -210,6 +211,11 @@ function build(name, def, source) {
   if (def.finalSub) {
     c.final = replaceOnce(c.final, /(<p class="final-sub">)[\s\S]*?(<\/p>)/, m =>
       `${m[1]}\n        ${def.finalSub}\n      ${m[2]}`, at('final sub'));
+  }
+
+  if (def.bundleCovers) {
+    c.bundle = replaceOnce(c.bundle, /      <div class="bundle-covers">[\s\S]*?<\/figure>\n      <\/div>/,
+      () => def.bundleCovers, at('bundle covers'));
   }
 
   // --- 組み立て ---
@@ -238,51 +244,7 @@ function build(name, def, source) {
     if (count !== 1) fail(at(`replace[${i}] "${from.slice(0, 40)}…" が ${count} 箇所（想定 1 箇所）。`));
     html = html.replace(from, () => to);
   });
-  if (def.optimizeMedia) html = optimizeMedia(html, at);
   return html;
-}
-
-// optimizeMedia: 表示を軽くする。index.html と元の画像ファイルは変えない。
-//  1. images/webp/ に同名の WebP があれば、PNG / JPEG の代わりにそれを使う（scripts/tools/make-webp.py で作る）
-//  2. ヒーロー以外の画像は、画面に近づくまで読み込まない（loading="lazy"）
-//  3. 中身プレビューの動画は、画面に入ったときに初めて読み込んで再生する（それまではポスター画像を表示）
-function optimizeMedia(html, at) {
-  const webpDir = path.join(root, 'images', 'webp');
-  let swapped = 0;
-  html = html.replace(/((?:src|srcset|poster)=")images\/([^"\/]+)\.(?:png|jpe?g)"/g, (m, attr, stem) => {
-    if (!fs.existsSync(path.join(webpDir, `${stem}.webp`))) return m;
-    swapped += 1;
-    return `${attr}images/webp/${stem}.webp"`;
-  });
-  if (!swapped) fail(at('optimizeMedia: images/webp/ に使える画像がありません。python3 scripts/tools/make-webp.py を実行してください。'));
-
-  // ヒーローの背景（最初に見える絵）だけは先に読み込む。それ以外は遅延させる
-  html = html.replace(/<img\b[^>]*>/g, tag => {
-    if (/\bloading=/.test(tag)) return tag;
-    if (/src="images\/(?:webp\/)?hero-/.test(tag)) return tag.replace('<img', '<img fetchpriority="high" decoding="async"');
-    return tag.replace('<img', '<img loading="lazy" decoding="async"');
-  });
-
-  const videoTag = '<video class="inside-video" autoplay muted loop playsinline preload="metadata"';
-  const videos = html.split(videoTag).length - 1;
-  if (videos !== 3) fail(at(`optimizeMedia: 中身プレビューの動画が ${videos} 個（想定 3 個）。`));
-  html = html.split(videoTag).join('<video class="inside-video" muted loop playsinline preload="none" data-lazy-autoplay');
-  return replaceOnce(html, /<\/body>/, `<script>
-// 中身プレビューの動画：画面に入ったら読み込んで再生し、外れたら止める（optimizeMedia）
-(function(){
-  var videos = document.querySelectorAll('video[data-lazy-autoplay]');
-  if (!videos.length) return;
-  if (!('IntersectionObserver' in window)) { videos.forEach(function(v){ v.play().catch(function(){}); }); return; }
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if (e.isIntersecting) e.target.play().catch(function(){});
-      else e.target.pause();
-    });
-  }, { rootMargin: '200px 0px' });
-  videos.forEach(function(v){ io.observe(v); });
-})();
-</script>
-</body>`, at('lazy video script'));
 }
 
 function main() {

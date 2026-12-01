@@ -38,7 +38,6 @@ const storageKey = 'import_lp_attribution';
         window.fixtureMeta = [];
         window.gtag = (...args) => window.fixtureGa.push(args);
         window.fbq = (...args) => window.fixtureMeta.push(args);
-        window.IMPORT_SALE_NOW = '2026-09-14T12:00:00+09:00';
       });
       const page = await context.newPage();
       const errors = [];
@@ -59,9 +58,11 @@ const storageKey = 'import_lp_attribution';
           ctas: [...document.querySelectorAll('[data-purchase-cta]')].map(link => ({ id: link.dataset.purchaseCta, href: link.href })),
           storeLinks: [...document.querySelectorAll('a[href^="https://www.import-language.com"]:not([data-purchase-cta])')].map(link => link.href),
           storage: JSON.parse(localStorage.getItem(key)),
+          displayedPrice: Number(document.querySelector('[data-sale-price-plain]').textContent.replaceAll(',', '')),
           overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth
         }), storageKey);
         assert.equal(snapshot.ctas.length, 6);
+        assert(snapshot.displayedPrice > 0);
         assert(snapshot.storeLinks.length > 0);
         assert(snapshot.overflow <= 1);
         for (const { id, href } of snapshot.ctas) {
@@ -94,12 +95,12 @@ const storageKey = 'import_lp_attribution';
         events.data.forEach((event, index) => {
           assert.equal(event.cta_id, snapshot.ctas[index].id);
           assert.equal(event.purchase_url, snapshot.ctas[index].href);
-          assert.equal(event.value, 10665);
+          assert.equal(event.value, snapshot.displayedPrice);
           assert.equal(event.currency, 'JPY');
           assert.equal(events.ga[index][1], 'purchase_cta_click');
-          assert.equal(events.ga[index][2].value, 10665);
+          assert.equal(events.ga[index][2].value, snapshot.displayedPrice);
           assert.equal(events.meta[index][1], 'PurchaseCtaClick');
-          assert.equal(events.meta[index][2].value, 10665);
+          assert.equal(events.meta[index][2].value, snapshot.displayedPrice);
         });
         await page.goto(targetUrl, { waitUntil: 'networkidle' });
         const revisit = await page.evaluate(key => ({

@@ -162,30 +162,9 @@ body.theme-blackfriday .hero{margin-top: -70px}
   .bf-banner-off{padding: 3px 10px; font-size: 12px}
   /* スマホのヒーローは見出しの上に 76px の余白（ナビ分＋非表示同然の帯）がある。バナーの直下に見出しが来るよう詰める。 */
   body.theme-blackfriday .hero{margin-top: -52px}
+  body.theme-blackfriday .hero-bg{top: 0}
   /* 元の小さな帯はバナーの裏に隠れる位置。端がはみ出さないよう消す（高さは残して見出し位置を保つ）。 */
   body.theme-blackfriday .hero-eyebrow{visibility: hidden}
-}
-
-/* --- 中身プレビュー：白地・左寄せの大きな見出し・角丸の動画カードだけ、というシンプルな見せ方（韓国版LPに合わせる） --- */
-body.theme-blackfriday .inside{background: #fff; color: var(--ink); border-bottom: none; padding: 96px 24px}
-body.theme-blackfriday .inside-header{text-align: left; margin-bottom: 48px}
-.inside-title{font-size: clamp(30px, 4.2vw, 54px); font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; color: var(--ink)}
-.inside-lead{margin-top: 16px; font-size: 18px; line-height: 1.7; color: var(--text-soft)}
-body.theme-blackfriday .inside-products{max-width: 1000px; gap: 28px}
-body.theme-blackfriday .inside .inside-product{background: none; border: none; border-radius: 0; padding: 0; overflow: visible}
-body.theme-blackfriday .inside .inside-product:hover{box-shadow: none}
-body.theme-blackfriday .inside-video-wrap{border-radius: 28px; margin-bottom: 18px; box-shadow: 0 24px 60px rgba(10, 22, 40, 0.14)}
-body.theme-blackfriday .inside-meta{padding: 0 2px; text-align: left}
-body.theme-blackfriday .inside-meta .name{font-size: 19px; color: var(--ink)}
-body.theme-blackfriday .inside-meta .desc{margin-top: 4px; font-size: 15px; color: var(--muted)}
-@media (max-width: 768px){
-  body.theme-blackfriday .inside{padding: 56px 20px}
-  body.theme-blackfriday .inside-header{margin-bottom: 28px}
-  .inside-lead{margin-top: 10px; font-size: 14px}
-  body.theme-blackfriday .inside-products{gap: 10px}
-  body.theme-blackfriday .inside-video-wrap{border-radius: 16px; margin-bottom: 10px; box-shadow: 0 12px 28px rgba(10, 22, 40, 0.14)}
-  body.theme-blackfriday .inside-meta .name{font-size: 12px; line-height: 1.3}
-  body.theme-blackfriday .inside-meta .desc{font-size: 11px}
 }
 
 /* スマホ（600px以下）ではオファーのカード背景が透明になり、黒いセクションの上に直接文字が載る。
@@ -615,28 +594,7 @@ body.theme-blackfriday .urgency-grid > .urgency-lbl:nth-child(11){order: 8; marg
   body.theme-blackfriday .urgency-lbl{margin: 0 4px 3px 2px; font-size: 11px}
 }
 
-/* --- 購入者の声：背景を白にする ---
-   すぐ下の「悩み」のセクションと同じ薄いグレーで、境目が余白だけになっていた。白にして区切りをはっきりさせる。 */
-body.theme-blackfriday .voices{background: #fff}
-/* 声のカードと下の注記は元々白で、細い枠線だけになる。白い背景の上でも面として見えるよう、薄いグレーにする（FAQ の項目と同じ色） */
-body.theme-blackfriday .voice,
-body.theme-blackfriday .voices-note{background: var(--bg-soft)}
-
-/* --- 累計受講者数の下に出す、SNSの規模の3つの数字 --- */
-.achievement-stats{
-  display: flex; justify-content: center; gap: 0;
-  margin: 26px auto 0; padding: 0; list-style: none; max-width: 620px;
-}
-.achievement-stats li{flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 14px}
-.achievement-stats li + li{border-left: 1px solid rgba(255,255,255,0.16)}
-.achievement-stats strong{font-family: var(--en); font-size: 26px; font-weight: 800; line-height: 1.1; color: #ffcf4a; white-space: nowrap}
-.achievement-stats span{font-size: 12px; color: rgba(255,255,255,0.72); white-space: nowrap}
-@media (max-width: 768px){
-  .achievement-stats{margin-top: 20px}
-  .achievement-stats li{padding: 0 6px}
-  .achievement-stats strong{font-size: 20px}
-  .achievement-stats span{font-size: 10.5px}
-}
+.achievement-stats strong{color: #ffcf4a}
 
 /* --- カウントダウンは「オファーのカード内」と「画面下の固定バー」の2か所にする ---
    最終CTAの帯は出さない（期限は、すぐ上の価格カードの日付と、画面下の固定バーで分かる）。
