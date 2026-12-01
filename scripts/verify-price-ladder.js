@@ -14,13 +14,21 @@ try {
 }
 
 const targetUrl = process.argv[2] || process.env.LP_URL || 'http://localhost:4173';
-// Discount-only mode must ignore former schedule boundaries.
+// The November pause still applies before the December campaign.
 const cases = [
   '2026-11-16T08:59:59+09:00',
   '2026-11-16T09:00:00+09:00',
   '2026-11-23T09:00:00+09:00',
-  '2026-12-01T09:00:00+09:00',
 ].map(now => ['after-ladder', now, 14980, 5360, 26, false]);
+
+cases.push(
+  ['after-ladder', '2026-11-30T23:59:59+09:00', 14980, 5360, 26, false],
+  ['december-12-01', '2026-12-01T00:00:00+09:00', 14490, 5850, 28, true, '2026-12-07T09:00:00+09:00'],
+  ['december-12-01', '2026-12-07T08:59:59+09:00', 14490, 5850, 28, true, '2026-12-07T09:00:00+09:00'],
+  ['december-12-07', '2026-12-07T09:00:00+09:00', 14690, 5650, 27, true, '2026-12-14T09:00:00+09:00'],
+  ['december-12-07', '2026-12-14T08:59:59+09:00', 14690, 5650, 27, true, '2026-12-14T09:00:00+09:00'],
+  ['after-ladder', '2026-12-14T09:00:00+09:00', 14980, 5360, 26, false],
+);
 
 function assert(condition, message, details) {
   if (!condition) throw new Error(`${message}: ${JSON.stringify(details)}`);
@@ -95,7 +103,7 @@ function assert(condition, message, details) {
       assert(actual.percents.every((value) => value === String(percent)), 'rendered percent mismatch', { phase, actual });
       assert(scheduled ? actual.bodyClass.includes('sale-mode-scheduled') : actual.bodyClass.includes('sale-mode-discount-only'), 'sale mode mismatch', { phase, actual });
       assert(scheduled ? actual.countdownDisplay !== 'none' : actual.countdownDisplay === 'none', 'countdown visibility mismatch', { phase, actual });
-      assert(actual.hiddenUrgency && !actual.endAt, 'countdown and deadline must be disabled', { actual });
+      if (!scheduled) assert(actual.hiddenUrgency && !actual.endAt, 'countdown and deadline must be disabled', { actual });
       assert(actual.overflow <= 1, 'desktop horizontal overflow', { phase, actual });
 
       console.log(`OK ${phase}: ¥${price.toLocaleString('ja-JP')} / ¥${savings.toLocaleString('ja-JP')} OFF / ${percent}%`);
