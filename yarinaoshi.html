@@ -7122,7 +7122,7 @@ body.sale-mode-regular .sticky-cta-panel{
 
 <script>
 window.IMPORT_SALE_CONFIG = {
-  mode: 'discount-only',
+  mode: 'scheduled',
   regularPrice: 20340,
   // Keep phase names and future prices internal; the LP must not expose week numbers or upcoming prices.
   staticOffer: {
@@ -7133,184 +7133,28 @@ window.IMPORT_SALE_CONFIG = {
   },
   periods: [
     {
-      salePrice: 10080,
-      savings: 10260,
-      percent: 50,
-      phase: 'week-1',
-      startAt: '2026-08-17T09:00:00+09:00',
-      endAt: '2026-08-24T09:00:00+09:00',
-      deadlineLong: '8/24（月）8:59まで',
-      deadlineShort: '8/24 8:59まで',
+      salePrice: 14490,
+      savings: 5850,
+      percent: 28,
+      phase: 'december-12-01',
+      startAt: '2026-12-01T00:00:00+09:00',
+      endAt: '2026-12-07T09:00:00+09:00',
+      deadlineLong: '12/7（月）午前9:00まで',
+      deadlineShort: '12/7 午前9:00まで',
       urgencyPrefix: 'この価格は',
-      mobileCountdownLabel: '8/24 8:59まで'
+      mobileCountdownLabel: '12/7 午前9:00まで'
     },
     {
-      salePrice: 10230,
-      savings: 10110,
-      percent: 49,
-      phase: 'week-2',
-      startAt: '2026-08-24T09:00:00+09:00',
-      endAt: '2026-08-31T09:00:00+09:00',
-      deadlineLong: '8/31（月）8:59まで',
-      deadlineShort: '8/31 8:59まで',
-      urgencyPrefix: 'この価格は',
-      mobileCountdownLabel: '8/31 8:59まで'
-    },
-    {
-      salePrice: 10380,
-      savings: 9960,
-      percent: 48,
-      phase: 'week-3',
-      startAt: '2026-08-31T09:00:00+09:00',
-      endAt: '2026-09-07T09:00:00+09:00',
-      deadlineLong: '9/7（月）8:59まで',
-      deadlineShort: '9/7 8:59まで',
-      urgencyPrefix: 'この価格は',
-      mobileCountdownLabel: '9/7 8:59まで'
-    },
-    {
-      salePrice: 10530,
-      savings: 9810,
-      percent: 48,
-      phase: 'week-4',
-      startAt: '2026-09-07T09:00:00+09:00',
-      endAt: '2026-09-14T09:00:00+09:00',
-      deadlineLong: '9/14（月）8:59まで',
-      deadlineShort: '9/14 8:59まで',
-      urgencyPrefix: 'この価格は',
-      mobileCountdownLabel: '9/14 8:59まで'
-    },
-    {
-      salePrice: 10665,
-      savings: 9675,
-      percent: 47,
-      phase: 'week-5',
-      startAt: '2026-09-14T09:00:00+09:00',
-      endAt: '2026-09-21T09:00:00+09:00',
-      deadlineLong: '9/21（月）8:59まで',
-      deadlineShort: '9/21 8:59まで',
-      urgencyPrefix: 'この価格は',
-      mobileCountdownLabel: '9/21 8:59まで'
-    },
-    {
-      salePrice: 10765,
-      savings: 9575,
-      percent: 47,
-      phase: 'september-offer',
-      startAt: '2026-09-21T09:00:00+09:00',
-      endAt: '2026-09-24T09:00:00+09:00',
-      deadlineLong: '9/24（木）午前9:00まで',
-      deadlineShort: '9/24 午前9:00まで',
-      urgencyPrefix: 'この価格は',
-      mobileCountdownLabel: '9/24 午前9:00まで'
-    },
-    {
-      salePrice: 10965,
-      savings: 9375,
-      percent: 46,
-      phase: 'autumn-09-24',
-      startAt: '2026-09-24T09:00:00+09:00',
-      endAt: '2026-10-05T09:00:00+09:00',
-      deadlineLong: '10/5（月）午前9:00まで',
-      deadlineShort: '10/5 午前9:00まで',
-      urgencyPrefix: 'この価格は',
-      mobileCountdownLabel: '10/5 午前9:00まで'
-    },
-    {
-      salePrice: 11099,
-      savings: 9241,
-      percent: 45,
-      phase: 'autumn-10-05',
-      startAt: '2026-10-05T09:00:00+09:00',
-      endAt: '2026-10-12T09:00:00+09:00',
-      deadlineLong: '10/12（月）午前9:00まで',
-      deadlineShort: '10/12 午前9:00まで',
-      urgencyPrefix: 'この価格は',
-      mobileCountdownLabel: '10/12 午前9:00まで'
-    },
-    {
-      salePrice: 11199,
-      savings: 9141,
-      percent: 44,
-      phase: 'autumn-10-12',
-      startAt: '2026-10-12T09:00:00+09:00',
-      endAt: '2026-10-19T09:00:00+09:00',
-      deadlineLong: '10/19（月）午前9:00まで',
-      deadlineShort: '10/19 午前9:00まで',
-      urgencyPrefix: 'この価格は',
-      mobileCountdownLabel: '10/19 午前9:00まで'
-    },
-    {
-      salePrice: 11399,
-      savings: 8941,
-      percent: 43,
-      phase: 'autumn-10-19',
-      startAt: '2026-10-19T09:00:00+09:00',
-      endAt: '2026-10-26T09:00:00+09:00',
-      deadlineLong: '10/26（月）午前9:00まで',
-      deadlineShort: '10/26 午前9:00まで',
-      urgencyPrefix: 'この価格は',
-      mobileCountdownLabel: '10/26 午前9:00まで'
-    },
-    {
-      salePrice: 11499,
-      savings: 8841,
-      percent: 43,
-      phase: 'autumn-10-26',
-      startAt: '2026-10-26T09:00:00+09:00',
-      endAt: '2026-11-02T09:00:00+09:00',
-      deadlineLong: '11/2（月）午前9:00まで',
-      deadlineShort: '11/2 午前9:00まで',
-      urgencyPrefix: 'この価格は',
-      mobileCountdownLabel: '11/2 午前9:00まで'
-    },
-    {
-      salePrice: 11699,
-      savings: 8641,
-      percent: 42,
-      phase: 'autumn-11-02',
-      startAt: '2026-11-02T09:00:00+09:00',
-      endAt: '2026-11-04T09:00:00+09:00',
-      deadlineLong: '11/4（水）午前9:00まで',
-      deadlineShort: '11/4 午前9:00まで',
-      urgencyPrefix: 'この価格は',
-      mobileCountdownLabel: '11/4 午前9:00まで'
-    },
-    {
-      salePrice: 11899,
-      savings: 8441,
-      percent: 41,
-      phase: 'autumn-11-04',
-      startAt: '2026-11-04T09:00:00+09:00',
-      endAt: '2026-11-09T09:00:00+09:00',
-      deadlineLong: '11/9（月）午前9:00まで',
-      deadlineShort: '11/9 午前9:00まで',
-      urgencyPrefix: 'この価格は',
-      mobileCountdownLabel: '11/9 午前9:00まで'
-    },
-    {
-      salePrice: 14780,
-      savings: 5560,
+      salePrice: 14690,
+      savings: 5650,
       percent: 27,
-      phase: 'autumn-11-09',
-      startAt: '2026-11-09T09:00:00+09:00',
-      endAt: '2026-11-16T09:00:00+09:00',
-      deadlineLong: '11/16（月）午前9:00まで',
-      deadlineShort: '11/16 午前9:00まで',
+      phase: 'december-12-07',
+      startAt: '2026-12-07T09:00:00+09:00',
+      endAt: '2026-12-14T09:00:00+09:00',
+      deadlineLong: '12/14（月）午前9:00まで',
+      deadlineShort: '12/14 午前9:00まで',
       urgencyPrefix: 'この価格は',
-      mobileCountdownLabel: '11/16 午前9:00まで'
-    },
-    {
-      salePrice: 14980,
-      savings: 5360,
-      percent: 26,
-      phase: 'autumn-11-16',
-      startAt: '2026-11-16T09:00:00+09:00',
-      endAt: '2026-11-23T09:00:00+09:00',
-      deadlineLong: '11/23（月）午前9:00まで',
-      deadlineShort: '11/23 午前9:00まで',
-      urgencyPrefix: 'この価格は',
-      mobileCountdownLabel: '11/23 午前9:00まで'
+      mobileCountdownLabel: '12/14 午前9:00まで'
     }
   ]
 };

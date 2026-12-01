@@ -116,7 +116,7 @@ try {
       await page.clock.runFor(1100);
       await navigation;
       assert.equal(page.url(), url);
-      assert.equal(await page.evaluate(() => window.IMPORT_CURRENT_SALE.salePrice), boundary === start ? 11980 : 14980);
+      assert.equal(await page.evaluate(() => window.IMPORT_CURRENT_SALE.salePrice), boundary === start ? 11980 : 14490);
       assert.equal(await page.evaluate(() => document.body.dataset.lpVariant || 'index'), boundary === start ? 'blackfriday' : 'index');
       const ctas = await page.locator('[data-purchase-cta]').evaluateAll(els => els.map(el => el.href));
       assert.equal(ctas.length, 6);
