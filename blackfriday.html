@@ -7767,7 +7767,7 @@ body.theme-blackfriday .final-countdown{display: none}
     </div>
     <div class="sticky-count-wrap">
       <div class="sticky-mobile-savings mobile-only"><strong data-sale-savings-yen>5,360円</strong><span>OFF</span></div>
-      <div class="sticky-count-label"><span class="desktop-only"><strong data-sale-savings-yen>5,360円</strong>OFF！ <span>この価格の終了まで</span></span><span class="mobile-only" data-sale-mobile-countdown-label>11/16 午前9:00まで</span></div>
+      <div class="sticky-count-label"><span class="desktop-only"><strong data-sale-savings-yen>5,360円</strong>OFF！ <span data-sale-sticky-label>この価格の終了まで</span></span><span class="mobile-only" data-sale-mobile-countdown-label>11/16 午前9:00まで</span></div>
       <div class="sticky-countdown" role="timer" aria-label="特別価格終了までの残り時間" data-sale-countdown-aria>
         <div class="sticky-time"><strong id="sticky-cd-days">--</strong><span>日</span></div>
         <div class="sticky-time"><strong id="sticky-cd-hours">--</strong><span>時間</span></div>
@@ -7881,6 +7881,7 @@ window.IMPORT_SALE_CONFIG = {
     setAll('[data-sale-deadline-long]', sale.deadlineLong || '');
     setAll('[data-sale-deadline-short]', sale.deadlineShort || '');
     setAll('[data-sale-urgency-prefix]', sale.urgencyPrefix || 'この特別価格は');
+    setAll('[data-sale-sticky-label]', sale.stickyCountdownLabel || 'この価格の終了まで');
     setAll('[data-sale-mobile-countdown-label]', sale.mobileCountdownLabel || 'セール終了まで');
     document.querySelectorAll('[data-sale-countdown-aria]').forEach(el => {
       el.setAttribute('aria-label', sale.countdownAriaLabel || '特別価格終了までの残り時間');

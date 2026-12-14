@@ -27,7 +27,9 @@ cases.push(
   ['december-12-01', '2026-12-07T08:59:59+09:00', 14490, 5850, 28, true, '2026-12-07T09:00:00+09:00'],
   ['december-12-07', '2026-12-07T09:00:00+09:00', 14690, 5650, 27, true, '2026-12-14T09:00:00+09:00'],
   ['december-12-07', '2026-12-14T08:59:59+09:00', 14690, 5650, 27, true, '2026-12-14T09:00:00+09:00'],
-  ['after-ladder', '2026-12-14T09:00:00+09:00', 14980, 5360, 26, false],
+  ['december-12-14', '2026-12-14T09:00:00+09:00', 14980, 5360, 26, true, '2026-12-21T09:00:00+09:00'],
+  ['december-12-14', '2026-12-21T08:59:59+09:00', 14980, 5360, 26, true, '2026-12-21T09:00:00+09:00'],
+  ['after-ladder', '2026-12-21T09:00:00+09:00', 14980, 5360, 26, false],
 );
 
 function assert(condition, message, details) {
@@ -90,7 +92,7 @@ function assert(condition, message, details) {
         const seconds = (new Date(deadline) - new Date(now)) / 1000;
         const expected = [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24, Math.floor(seconds / 60) % 60, seconds % 60];
         assert(actual.timers.every(timer => JSON.stringify(timer) === JSON.stringify(expected)), 'countdown mismatch', { now, expected, actual });
-        assert(actual.deadlines.every(value => value.includes('午前9:00まで')), 'deadline label mismatch', { now, actual });
+        assert(actual.deadlines.every(value => value === `12/${Number(deadline.slice(8, 10))}（月）午前9:00まで`), 'deadline label mismatch', { now, actual });
       }
       assert(actual.phase === phase, 'phase mismatch', { phase, actual });
       assert(actual.price === price, 'price mismatch', { phase, actual });
@@ -108,15 +110,17 @@ function assert(condition, message, details) {
 
       console.log(`OK ${phase}: ¥${price.toLocaleString('ja-JP')} / ¥${savings.toLocaleString('ja-JP')} OFF / ${percent}%`);
       // Exercise the real interval-driven transition without a reload.
-      if (deadline && now.includes('08:59:59')) {
+      if (deadline && Date.parse(deadline) - Date.parse(now) === 1000) {
         const next = cases.find(entry => entry[1] === deadline);
         assert(Boolean(next), 'missing next-boundary fixture', { deadline });
         await page.evaluate(value => { window.IMPORT_SALE_NOW = value; }, deadline);
         await page.waitForFunction(phase => window.IMPORT_CURRENT_SALE.phase === phase, next[0]);
         const mode = await page.evaluate(() => ({
+          price: document.querySelector('[data-sale-price-plain]').textContent.trim(),
           scheduled: document.body.classList.contains('sale-mode-scheduled'),
           countdownHidden: getComputedStyle(document.querySelector('.final-countdown')).display === 'none',
         }));
+        assert(mode.price === next[2].toLocaleString('ja-JP'), 'live transition price mismatch', { deadline, mode });
         assert(mode.scheduled === next[5] && mode.countdownHidden === !next[5], 'live transition mode mismatch', { deadline, mode });
       }
       await page.close();
