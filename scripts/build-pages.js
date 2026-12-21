@@ -8,7 +8,9 @@ const maxSize = 25 * 1024 * 1024;
 const variants = require('./variants.config.js');
 const { home, scheduledPage } = require('./pages.config.js');
 let homeSchedule;
-if (home === 'scheduled') {
+if (home === 'scheduled' && scheduledPage === 'winter') {
+  homeSchedule = require('./winter/build.js')(fs.readFileSync(path.join(root, 'index.html'), 'utf8'));
+} else if (home === 'scheduled') {
   const def = variants[scheduledPage];
   const period = def?.sale?.periods?.[0];
   if (!def || def.placeholder || def.sale?.mode !== 'scheduled' || def.sale.periods.length !== 1
@@ -84,14 +86,17 @@ if (home !== 'index' && home !== 'scheduled') {
 const videoPaths = files.filter(file => file.startsWith('videos/')).map(file => `/${file}`);
 const videoSource = fs.readFileSync(path.join(root, 'cloudflare/video-worker.mjs'), 'utf8');
 const homeSource = homeSchedule ? fs.readFileSync(path.join(root, 'cloudflare/home-worker.mjs'), 'utf8') : '';
-const nextWorker = homeSchedule ? `createHomeWorker(${JSON.stringify(homeSchedule)})`
+const scheduleSource = homeSchedule ? `export const homeSchedule = ${JSON.stringify(homeSchedule)};` : '';
+const nextWorker = homeSchedule ? 'createHomeWorker(homeSchedule)'
   : '{ fetch: (request, env) => env.ASSETS.fetch(request) }';
-fs.writeFileSync(path.join(output, '_worker.js'), `${homeSource}\n${videoSource}\nexport default createVideoWorker(${nextWorker}, ${JSON.stringify(videoPaths)});\n`);
+fs.writeFileSync(path.join(output, '_worker.js'), `${homeSource}\n${videoSource}\n${scheduleSource}\nexport default createVideoWorker(${nextWorker}, ${JSON.stringify(videoPaths)});\n`);
 fs.writeFileSync(path.join(output, '_routes.json'), JSON.stringify({
   version: 1, include: [...(homeSchedule ? ['/', '/index', '/index.html'] : []), ...videoPaths], exclude: [],
 }, null, 2) + '\n');
 if (homeSchedule) {
-  console.log(`Home (/) switches to ${homeSchedule.page} from ${homeSchedule.startAt} until ${homeSchedule.endAt}.`);
+  for (const period of [homeSchedule].flat()) {
+    console.log(`Home (/) switches to ${period.page} from ${period.startAt} until ${period.endAt}.`);
+  }
 }
 fs.copyFileSync(path.join(root, 'cloudflare/_headers'), path.join(output, '_headers'));
 console.log(`Built ${files.length} public files and _headers in dist/ (each <= 25 MiB).`);
