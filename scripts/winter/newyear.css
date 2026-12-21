@@ -1,0 +1,117 @@
+/* Loaded only in the New Year snapshot. */
+#winter {
+  --gold: #ffcc68;
+  --orange: linear-gradient(105deg, #ef492c, #ff883e);
+  --paper: #fff9e9;
+  --edge: #d2b378;
+}
+#winter .nav {
+  background: var(--paper);
+  border-color: #efdcb7;
+  isolation: isolate;
+}
+#winter .nav::before, #winter .nav::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+}
+#winter .nav::before {
+  height: 14px;
+  background: repeating-conic-gradient(#ead6ad 0 25%,transparent 0 50%) 0 0 / 14px 14px;
+  mask-image: linear-gradient(#000, #0008);
+}
+#winter .nav::after {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40'%3E%3Cpath fill='%23ecdbb5' d='M0 4H52a4 4 0 0 1 0 8H35a4 4 0 0 0 0 8H75a4 4 0 0 1 0 8H58a4 4 0 0 0 0 8H94a4 4 0 0 1 4 4H0Z'/%3E%3C/svg%3E") left bottom / auto 53% no-repeat;
+  -webkit-box-reflect: right -100%;
+}
+#winter .brand { color: #103266; }
+#winter .nav-inner { padding-top: 5px; }
+#winter .nav-promo, #winter .saving {
+  box-shadow: inset 0 0 0 1px #ffbc87, 0 3px 7px #a03f1726;
+}
+#winter[data-phase="newyear"] .nav-promo { padding: .47em 1.32em .47em 2.35em; }
+#winter .nav-promo .holly, #winter .saving .holly {
+  width: 3.35em; top: 50%; transform: translateY(-50%); left: -1.04em;
+  filter: drop-shadow(0 2px 2px #95210538); overflow: visible;
+}
+#winter .nav-promo .flowers { position: absolute; height: 126%; right: -.45em; top: -14%; }
+#winter .nav-promo strong { font-size: 1.19em; letter-spacing: -.02em; }
+#winter .hero {
+  background: radial-gradient(ellipse at 81% 35%, #12afdd, #0f569e 50%, #17388d 82%);
+}
+#winter .art img { filter: saturate(.84); }
+#winter .shogatsu {
+  pointer-events: none; position: absolute; z-index: -1; inset: var(--nav) 0 var(--bar);
+  width: min(100%, 1620px); margin: auto;
+}
+#winter .shogatsu svg { position: absolute; overflow: visible; }
+#winter .mist { fill: none; stroke: #f7ce76; stroke-width: 1.15; opacity: .7; }
+#winter .high { width: 12%; right: -2%; top: 7%; }
+#winter .middle { width: 9%; top: 5%; left: 41%; }
+#winter .low { width: 12%; top: 81%; left: 32%; }
+#winter .flower { fill: #db5437; color: #ffecb5; }
+#winter .red { width: 1.85%; top: 19%; left: 46%; transform: rotate(12deg); }
+#winter .gold { width: 2.8%; top: 6%; right: 25%; fill: url(#foil); color: #bb5027; transform: rotate(-18deg); }
+#winter .vermilion { width: 2.65%; top: 58%; right: 3%; transform: rotate(-16deg); }
+#winter .pine { width: 3.6%; right: 1.8%; top: 38%; }
+#winter[data-phase="newyear"] .fortune { width: 5%; top: 66%; left: 47%; transform: none; }
+#winter .campaign .plaque, #winter .campaign .holly, #winter .count-label .holly, #winter .decor { display: none; }
+#winter .campaign {
+  width: 13.5em; height: 2.43em; margin-left: .15em; gap: 0; padding-top: .12em;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; color: #b52e17;
+}
+#winter .seal { position: absolute; width: 100%; inset: 0; z-index: -1; overflow: visible; }
+#winter[data-phase="newyear"] .campaign :is([data-title], .now) {
+  font: inherit; letter-spacing: .025em; color: inherit; margin: 0;
+}
+#winter .ribbon, #winter .count-label {
+  background: var(--paper); border: 1px solid var(--edge); color: #714413;
+  border-radius: 2em; box-shadow: none; letter-spacing: .02em;
+}
+#winter .ribbon { left: 80%; top: -.75em; font-size: .62em; font-weight: 600; }
+#winter .offer-inner { background: #fbfcff; outline-color: var(--edge); }
+#winter .corner { right: 2px; top: 2px; height: 27%; }
+#winter .corner.other { left: 2px; bottom: 2px; }
+#winter .saving .holly { top: 0; left: -1.96em; width: 3.9em; }
+#winter .count-label { padding: .12em .95em; font-size: .93em; }
+#winter .count-label::before, #winter .count-label::after {
+  content: ""; position: absolute; top: 30%; width: 1.9em; height: .29em;
+  background: #dbbc7b; border-radius: 1em; box-shadow: .8em .34em #dbbc7b, .24em .68em #dbbc7b;
+}
+#winter .count-label::before { right: calc(100% + .4em); transform: scaleX(-1); }
+#winter .count-label::after { left: calc(100% + .4em); }
+@media (min-width:769px) and (max-width:1080px) {
+  #winter .vermilion { display: none; }
+  #winter .low { width: 10%; left: 34%; }
+}
+@media (max-width:768px) {
+  #winter .nav::before { height: 10px; background-size: 10px 10px; }
+  #winter .nav-inner { width: 93%; padding-top: 2px; }
+  #winter[data-phase="newyear"] .nav-promo { margin-left: .9em; padding-inline: 2.24em 1.17em; }
+  #winter .nav-promo .holly { font-size: 1em; }
+  #winter .hero {
+    background: radial-gradient(ellipse at 79% 32%, #0aafd9, #105aa8 44%, #1a328e 80%) 50% 0 / 100% calc(var(--frame)*2.4) no-repeat, #0a2364;
+  }
+  /* Match the sky behind the masked bubble just below the headline. */
+  #winter .art::before {
+    content: ""; position: absolute; inset: 8% 38% auto 32%; height: 8%;
+    background: linear-gradient(115deg, #205dca 15%, #1483d7 55%, #12a1dd);
+    mask-image: radial-gradient(ellipse, black 45%, transparent 71%);
+  }
+  #winter .winter-text { padding-top: calc(var(--nav) - 24px + var(--frame)*.06 + var(--air)*.2); }
+  #winter .campaign { font-size: calc(var(--frame)*.0368); margin-left: 0; }
+  #winter h1 { font-size: calc(var(--frame)*.059); margin-top: calc(.46em + var(--air)*.15); }
+  #winter .shogatsu { inset: var(--nav) 0 auto; width: var(--frame); height: calc(var(--frame) + var(--air)); }
+  #winter .high { width: 24%; right: -3%; top: 6%; }
+  #winter .middle { width: 16%; top: 49%; left: 8%; }
+  #winter .low { width: 30%; top: 87%; left: -4%; }
+  #winter .red { width: 3.3%; top: 17%; left: 81%; }
+  #winter .gold { width: 5.8%; top: 27%; right: 10%; }
+  #winter .vermilion { width: 5.2%; top: 63%; left: 8%; }
+  #winter .pine { width: 6%; right: 1.2%; top: calc(var(--art-y) + var(--frame)*.548 - var(--nav)); }
+  #winter[data-phase="newyear"] .fortune { width: 9.5%; top: 28.8%; left: 16.4%; }
+  #winter .saving .holly { left: -1.85em; width: 3.75em; }
+  #winter .corner { height: 23%; }
+}
+@media (max-width:360px) {
+  #winter[data-phase="newyear"] .nav-promo { font-size: 9px; }
+  #winter .saving .holly { width: 3.3em; left: -1.64em; }
+}

@@ -1,0 +1,79 @@
+    <div class="shogatsu" aria-hidden="true">
+      <svg class="defs" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="foil" x2=".83" y2="1">
+            <stop stop-color="#c1974b"/><stop offset=".48" stop-color="#f6d88c"/><stop offset="1" stop-color="#cc9b4d"/>
+          </linearGradient>
+          <path id="petal" d="M0 1C-15-4-10-18 0-18S15-4 0 1"/>
+          <g id="stamen" stroke="currentColor" stroke-width=".75" fill="currentColor">
+            <path d="M0 0V-8M0 0L3-4"/><circle cy="-8" r="1.1"/><circle cx="3" cy="-4" r=".72"/>
+          </g>
+          <g id="ume">
+            <use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/>
+            <use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/>
+            <circle r="6" stroke="none"/>
+            <use href="#stamen"/><use href="#stamen" transform="rotate(72)"/><use href="#stamen" transform="rotate(144)"/>
+            <use href="#stamen" transform="rotate(216)"/><use href="#stamen" transform="rotate(288)"/>
+          </g>
+          <g id="flowers" stroke="#fffaf0" stroke-width="1.8" color="#fffaf0">
+            <use href="#ume" transform="translate(13 8) scale(.41)" fill="#dc5634"/>
+            <use href="#ume" transform="translate(10 41) rotate(21) scale(.52)" fill="#d1aa64"/>
+          </g>
+          <path id="cord" d="M-8 1C-23-27 23-27 8 1L-1 13"/>
+          <g id="loop" fill="none" stroke="#d53e24">
+            <use href="#cord" stroke-width="7.5"/><use href="#cord" stroke="#fff9e7" stroke-width="5.6"/>
+            <use href="#cord" stroke-width="3.8"/><use href="#cord" stroke="#fff9e7" stroke-width="2.2"/>
+            <use href="#cord" stroke-width="1"/>
+          </g>
+          <g id="mizuhiki" transform="translate(30 25) rotate(-15)">
+            <path id="tails" d="M-32 10L-11 10M-32 13L-11 12M-32 16L-11 14M14-9L27-22M15-7L30-20M16-5L31-17" />
+            <use href="#tails" stroke="#d53e24" stroke-width="2"/>
+            <use href="#tails" stroke="#fff7db" stroke-width="1"/>
+            <circle r="14" fill="#fff8e8"/>
+            <use href="#loop"/><use href="#loop" transform="rotate(72)"/><use href="#loop" transform="rotate(144)"/>
+            <use href="#loop" transform="rotate(216)"/><use href="#loop" transform="rotate(288)"/>
+            <use href="#loop" clip-path="url(#over)"/>
+          </g>
+          <clipPath id="over"><rect x="-18" y="-22" width="17" height="24"/></clipPath>
+          <path id="kasumi" d="M27 1H94a4 4 0 0 1 0 8H77a4 4 0 0 0 0 8h42a4 4 0 0 1 0 8H68a4 4 0 0 0 0 8h22a4 4 0 0 1 0 8H34a4 4 0 0 1 0-8h8a4 4 0 0 0 0-8H5a4 4 0 0 1 0-8h44a4 4 0 0 0 0-8H27a4 4 0 0 1 0-8Z"/>
+          <path id="wisp" d="M10 0H38a2 2 0 0 1 0 4H27a2 2 0 0 0 0 4h17a2 2 0 0 1 0 4H19a2 2 0 0 1 0-4h1a2 2 0 0 0 0-4H10a2 2 0 0 1 0-4"/>
+          <path id="tie" d="M0 0C-19-26-29 9 0 0Q8 10 20 13M0 0C-14-20-24 5 0 0Q9 8 19 11"/>
+          <g id="seal" stroke-width="2">
+            <path id="paper" d="M26 2H330Q339 2 340 11Q350 12 351 25V39Q350 52 340 53Q339 62 330 62H26Q17 62 16 53Q6 52 5 39V25Q6 12 16 11Q17 2 26 2Z" fill="#fff9e9" stroke="#d4b171"/>
+            <use href="#paper" transform="translate(5 4) scale(.972 .875)" stroke-width="1"/>
+            <g fill="#e4cd99"><use href="#wisp" x="8" y="40"/><use href="#wisp" transform="translate(348 40) scale(-1 1)"/></g>
+            <g fill="#d45134" color="#fff5d5">
+              <use href="#ume" transform="translate(7 32) rotate(-8) scale(.61)"/>
+              <use href="#ume" transform="translate(349 32) rotate(10) scale(.61)"/>
+            </g>
+            <path d="M49 22L60 43M307 22L296 43" stroke="#bf3823" stroke-width="1.25"/>
+            <g transform="translate(178 3)" fill="none" stroke-width="1.1" stroke-linecap="round">
+              <use href="#tie" stroke="#b88632"/><use href="#tie" stroke="#ca3721" transform="scale(-1 1)"/>
+              <circle r="2.6" fill="#bf4225"/>
+            </g>
+          </g>
+          <path id="scrollCorner" d="M5 10H32C47 10 40 25 35 19Q33 15 38 15C43 15 46 19 46 24V45M23 10C24 19 35 16 30 12M46 32C37 30 40 23 43 26" stroke="#c6a05c" stroke-width="1.6" fill="none"/>
+          <g id="mallet" transform="rotate(-32)" stroke="#efce83" stroke-width="1.2">
+            <path d="M-6 2L-7 33L-11 38Q0 42 11 38L7 33L6 2" fill="url(#foil)"/>
+            <path d="M-7 31H7M-7 34H7" stroke="#bd6638"/>
+            <rect x="-6" y="-37" width="12" height="12" rx="4" fill="#f3cc6c"/>
+            <path d="M-21-30H21C40-30 40 11 21 11H-21Z" fill="url(#foil)"/>
+            <path d="M-17-30H11Q22-29 23-10H-4Z" fill="#c3442c" stroke="#fff3d3" stroke-width="2"/>
+            <ellipse cx="-21" cy="-9.5" rx="13" ry="20.5" fill="#bf8842"/>
+            <ellipse cx="-22" cy="-10" rx="10" ry="16" fill="#ffe4a4"/>
+            <ellipse cx="-23" cy="-10" rx="6" ry="11" fill="#c3442c"/>
+          </g>
+        </defs>
+      </svg>
+      <svg class="mist high" viewBox="0 0 124 42"><use href="#kasumi"/></svg>
+      <svg class="mist middle" viewBox="0 0 124 42"><use href="#kasumi"/></svg>
+      <svg class="mist low" viewBox="0 0 124 42"><use href="#kasumi"/></svg>
+      <svg class="flower red" viewBox="-19 -19 38 38"><use href="#ume"/></svg>
+      <svg class="flower gold" viewBox="-19 -19 38 38"><use href="#ume"/></svg>
+      <svg class="flower vermilion" viewBox="-19 -19 38 38"><use href="#ume"/></svg>
+      <svg class="pine" viewBox="0 0 68 52" fill="url(#foil)">
+        <path d="M42 1Q22 0 16 23L41 2Q31 16 42 33Q52 15 43 2L67 23Q61 1 42 1"/>
+        <path d="M1 47Q0 39 7 39Q7 31 15 33Q24 22 31 33Q39 31 39 39Q48 38 46 47Q45 53 36 50Q24 44 11 50Q3 54 1 47"/>
+        <path d="M13 39L18 44M23 35V42M33 39L28 44" stroke="#2066a0" stroke-width="1.6"/>
+      </svg>
+    </div>

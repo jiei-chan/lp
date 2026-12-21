@@ -20,13 +20,12 @@ module.exports = function buildWinterHome(index) {
   const read = file => fs.readFileSync(path.join(__dirname, file), 'utf8');
   const style = read('winter.css');
   const frame = read('frame.html');
-  const decorate = read('decorate.js');
+  const snow = `<script>\n${read('decorate.js')}</script>\n`;
   const product = index.match(/<a href="([^"]+)"[^>]*data-purchase-cta="header_sticky"/)?.[1];
   if (!product || !index.includes(`const purchaseBaseUrl = '${product}';`)) throw new Error('Check purchase destination');
   const regularPrice = 20340;
   if (!index.includes(`regularPrice: ${regularPrice},`)) throw new Error('Check regular price');
   const base = replaceOnce(index, /<!-- ========== STICKY OFFER CTA ========== -->[\s\S]*?(?=<script>\s*window\.IMPORT_SALE_CONFIG)/, '');
-  const styled = replaceOnce(base, /<\/head>/, `<style>\n${style}</style>\n</head>`);
   return sales.map(({ phase, name, title, salePrice, endAt }, i) => {
     const startAt = i === 0 ? start : sales[i - 1].endAt;
     if (!(Date.parse(startAt) < Date.parse(endAt)) || !Number.isInteger(salePrice)
@@ -39,14 +38,27 @@ module.exports = function buildWinterHome(index) {
     if (!endAt.endsWith('T09:00:00+09:00')) throw new Error('Check deadline label');
     const deadlineLong = date + ' 午前9:00まで';
     const period = { phase, startAt, endAt, salePrice, savings, percent, deadlineLong, urgencyPrefix: name + 'は' };
-    const fields = { product, phase, name, title, endAt, total: regularPrice.toLocaleString('ja-JP') };
-    let intro = frame.replace(/{{(\w+)}}/g, (_, key) => {
+    const newYear = phase === 'newyear';
+    const css = newYear ? style + read('newyear.css') : style;
+    const styled = replaceOnce(base, /<\/head>/, `<style>\n${css}</style>\n</head>`);
+    const fields = {
+      product, phase, name, title, endAt, total: regularPrice.toLocaleString('ja-JP'),
+      promoIcon: newYear ? 'mizuhiki' : 'goldHolly',
+      savingIcon: newYear ? 'mizuhiki' : 'holly',
+      savingLabel: newYear ? '新春限定' : name,
+      fortuneIcon: newYear ? 'mallet' : 'knot',
+      cornerIcon: newYear ? 'scrollCorner' : 'corner',
+      punctuation: newYear ? '' : '!',
+      scenery: newYear ? read('newyear.html') : '',
+      promoFlowers: newYear ? '<svg class="flowers" viewBox="0 0 22 50" aria-hidden="true"><use href="#flowers"/></svg>' : '',
+      newyearPlaque: newYear ? '<svg class="seal" viewBox="0 0 356 64" aria-hidden="true"><use href="#seal"/></svg>' : '',
+    };
+    const intro = frame.replace(/{{(\w+)}}/g, (_, key) => {
       if (!Object.hasOwn(fields, key)) throw new Error('Unknown winter field: ' + key);
       return fields[key];
     });
-    if (phase === 'newyear') intro = intro.replace(/href="#(?:holly|goldHolly)"/g, 'href="#plum"');
     let html = replaceOnce(styled, /<body class="sale-mode-discount-only">[\s\S]*?(?=<!-- ========== ACHIEVEMENT BAND)/,
-      `<body class="sale-mode-scheduled" data-lp-variant="${phase}">\n${intro}<script>\n${decorate}</script>\n`);
+      `<body class="sale-mode-scheduled" data-lp-variant="${phase}">\n${intro}${newYear ? '' : snow}`);
     // Preserve the existing static fallback and only send the active period to the browser.
     html = replaceOnce(html, / {2}periods: \[[\s\S]*?\n {2}\](?=\n};)/, '  periods: ' + JSON.stringify([period]));
     html = html.replace(/(data-sale-deadline-long>)[^<]*/g, (_, open) => open + deadlineLong)

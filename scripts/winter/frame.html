@@ -91,7 +91,7 @@
 <nav class="nav">
   <div class="nav-inner">
     <div class="brand">import</div>
-    <div class="nav-promo"><svg class="holly" viewBox="0 0 60 50" aria-hidden="true"><use href="#goldHolly"/></svg>{{name}} <strong><span data-sale-percent></span>% OFF</strong></div>
+    <div class="nav-promo"><svg class="holly" viewBox="0 0 60 50" aria-hidden="true"><use href="#{{promoIcon}}"/></svg>{{promoFlowers}}{{name}} <strong><span data-sale-percent></span>% OFF</strong></div>
     <a href="{{product}}" class="action nav-purchase" data-purchase-cta="header_sticky">完全版を手に入れる
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H20M12 4L20 12 12 20" stroke="currentColor" stroke-width="2.6" fill="none"/></svg>
     </a>
@@ -107,7 +107,7 @@
       <svg class="ornament" viewBox="0 0 50 60"><use href="#orb" fill="url(#ruby)"/></svg>
       <svg class="ornament small" viewBox="0 0 50 60"><use href="#orb" fill="url(#amber)"/></svg>
       <svg class="ornament third" viewBox="0 0 50 60"><use href="#orb" fill="url(#amber)"/></svg>
-      <svg class="fortune" aria-hidden="true" viewBox="-48 -40 96 83"><use href="#knot"/></svg>
+      <svg class="fortune" aria-hidden="true" viewBox="-48 -40 96 83"><use href="#{{fortuneIcon}}"/></svg>
       <svg class="hat" viewBox="0 0 260 135" aria-hidden="true"><use href="#cap"/></svg>
     </div>
     <div class="decor" aria-hidden="true">
@@ -115,10 +115,10 @@
       <svg class="lights" viewBox="0 0 430 80"><use href="#lights"/></svg>
       <svg class="lights right" viewBox="0 0 430 80"><use href="#lights"/></svg>
     </div>
-    <div class="winter-grid">
+{{scenery}}    <div class="winter-grid">
       <div class="winter-text">
         <div class="campaign">
-          <svg class="plaque" viewBox="0 0 356 64" preserveAspectRatio="none" aria-hidden="true">
+{{newyearPlaque}}          <svg class="plaque" viewBox="0 0 356 64" preserveAspectRatio="none" aria-hidden="true">
             <use href="#flourish"/><use href="#flourish" transform="translate(356) scale(-1 1)"/>
             <path d="M22 3H334Q334 10 346 10Q346 15 353 16V43Q353 49 344 51Q344 56 335 56Q335 61 329 61H27Q21 61 21 56Q12 56 12 51Q3 49 3 43V16Q10 15 10 10Q22 10 22 3Z" fill="url(#ivory)" stroke="url(#goldEdge)" stroke-width="2.8"/>
             <path d="M26 8H330Q330 15 341 15Q341 20 348 20V40Q348 46 339 47Q339 52 331 52Q331 56 327 56H29Q25 56 25 52Q17 52 17 47Q8 46 8 40V20Q15 20 15 15Q26 15 26 8Z" stroke="#c7a45e" stroke-width=".95" fill="none"/>
@@ -127,7 +127,7 @@
             <path d="M134 11L145 16V11M222 11L211 16V11" fill="#865310"/>
           </svg>
           <svg class="holly" viewBox="0 0 60 50" aria-hidden="true"><use href="#holly"/></svg><svg class="holly right" viewBox="0 0 60 50" aria-hidden="true"><use href="#holly"/></svg>
-          <span class="ribbon">期間限定</span><span data-title>{{title}}</span><span class="now">開催中!</span>
+          <span class="ribbon">期間限定</span><span data-title>{{title}}</span><span class="now">開催中{{punctuation}}</span>
         </div>
         <h1><span class="h1-line">映像 × 音声で覚えると、</span><span class="h1-line">英単語は<em>忘れない。</em></span></h1>
         <div class="desktop">
@@ -148,10 +148,10 @@
 </main>
 <aside class="sticky-cta visible" aria-label="import 完全版">
   <div class="offer-inner">
-    <svg class="corner" viewBox="0 0 56 50" aria-hidden="true"><use href="#corner"/></svg>
-    <svg class="corner other" viewBox="0 0 56 50" aria-hidden="true"><use href="#corner"/></svg>
+    <svg class="corner" viewBox="0 0 56 50" aria-hidden="true"><use href="#{{cornerIcon}}"/></svg>
+    <svg class="corner other" viewBox="0 0 56 50" aria-hidden="true"><use href="#{{cornerIcon}}"/></svg>
     <div class="pricing">
-      <div class="saving"><svg class="holly" viewBox="0 0 60 50" aria-hidden="true"><use href="#holly"/></svg>{{name}}<strong data-sale-savings-yen></strong>OFF</div>
+      <div class="saving"><svg class="holly" viewBox="0 0 60 50" aria-hidden="true"><use href="#{{savingIcon}}"/></svg>{{savingLabel}}<strong data-sale-savings-yen></strong>OFF</div>
       <div class="price desktop"><small>単品合計 <s>{{total}}</s>円</small><b data-sale-price-plain></b>円<span>税込</span></div>
     </div>
     <div class="timer">
