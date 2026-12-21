@@ -1,9 +1,15 @@
 // Build-time configuration is appended by scripts/build-pages.js.
 export function createHomeWorker(schedule, now = Date.now) {
-  const start = Date.parse(schedule.startAt);
-  const end = Date.parse(schedule.endAt);
-  if (!Number.isFinite(start) || !Number.isFinite(end) || start >= end
-    || !/^[a-z0-9-]+$/.test(schedule.page)) throw new Error('Invalid home schedule');
+  const periods = [schedule].flat().map(entry => {
+    const start = Date.parse(entry.startAt);
+    const end = Date.parse(entry.endAt);
+    if (!Number.isFinite(start) || !Number.isFinite(end) || start >= end
+      || !/^[a-z0-9-]+$/.test(entry.page)) throw new Error('Invalid home schedule');
+    return { start, end, entry };
+  });
+  if (!periods.length || periods.some(({ start }, i) => i > 0 && start < periods[i - 1].end)) {
+    throw new Error('Empty, unordered or overlapping home schedule');
+  }
 
   return {
     async fetch(request, env) {
@@ -12,19 +18,20 @@ export function createHomeWorker(schedule, now = Date.now) {
         || !['GET', 'HEAD'].includes(request.method)) return env.ASSETS.fetch(request);
 
       const serverNow = now();
-      const active = serverNow >= start && serverNow < end;
-      const boundary = serverNow < start ? start : (active ? end : null);
+      const next = periods.find(period => serverNow < period.end);
+      const active = next && serverNow >= next.start ? next.entry : null;
+      const boundary = next ? (active ? next.end : next.start) : null;
       const assetUrl = new URL(url);
-      assetUrl.pathname = active ? `/${schedule.page}` : '/';
+      assetUrl.pathname = active ? `/${active.page}` : '/';
       // Fetch the full static body even for conditional or HEAD requests.
       const assetRequest = new Request(assetUrl, { method: 'GET' });
-      const response = await env.ASSETS.fetch(assetRequest);
+      const response = active?.html ? new Response(active.html) : await env.ASSETS.fetch(assetRequest);
       if (!response.ok) return response;
       let html = await response.text();
       if (active) {
         html = html.replace('<meta name="robots" content="noindex" />\n', '');
         // Match the initial HTML to the active offer, including before JavaScript runs.
-        const { regularPrice, salePrice, savings, percent } = schedule.offer;
+        const { regularPrice, salePrice, savings, percent } = active.offer;
         const number = value => value.toLocaleString('ja-JP');
         const values = {
           'regular-price': `¥${number(regularPrice)}`, 'price': `¥${number(salePrice)}`,

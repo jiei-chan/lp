@@ -13,17 +13,19 @@ catch { ({ chromium } = require('/Users/uchida/.cache/codex-runtimes/codex-prima
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const workerSource = fs.readFileSync(path.join(dist, '_worker.js'), 'utf8');
-const { createHomeWorker, createVideoWorker, default: generatedWorker } = await import(`data:text/javascript;base64,${Buffer.from(workerSource).toString('base64')}`);
+const { createHomeWorker, createVideoWorker, homeSchedule, default: generatedWorker } = await import(`data:text/javascript;base64,${Buffer.from(workerSource).toString('base64')}`);
 const schedule = {
   page: 'blackfriday', startAt: '2026-11-20T18:00:00+09:00', endAt: '2026-12-01T00:00:00+09:00',
   offer: { regularPrice: 20340, salePrice: 11980, savings: 8360, percent: 41 },
 };
-assert.ok(workerSource.includes(`createVideoWorker(createHomeWorker(${JSON.stringify(schedule)}),`), 'The emitted schedule must match the confirmed sale');
+// Keep the original one-period fixture as a compatibility check.
+assert.ok(workerSource.includes('createVideoWorker(createHomeWorker(homeSchedule),'));
 const start = Date.parse(schedule.startAt);
 const end = Date.parse(schedule.endAt);
 let serverNow = start - 1000;
 const videoPaths = fs.readdirSync(path.join(dist, 'videos')).map(file => `/videos/${file}`);
-const worker = createVideoWorker(createHomeWorker(schedule, () => serverNow), videoPaths);
+const legacyWorker = createVideoWorker(createHomeWorker(schedule, () => serverNow), videoPaths);
+let worker = legacyWorker;
 const mime = { '.html': 'text/html', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.mp4': 'video/mp4' };
 const requestedAssets = [];
 const env = { ASSETS: { async fetch(request) {
@@ -39,7 +41,7 @@ const env = { ASSETS: { async fetch(request) {
   } });
 } } };
 
-assert.deepEqual(JSON.parse(fs.readFileSync(path.join(dist, '_routes.json'))), {
+assert.deepEqual(JSON.parse(fs.readFileSync(path.join(dist, '_routes.json'), 'utf8')), {
   version: 1, include: ['/', '/index', '/index.html', ...videoPaths], exclude: [],
 });
 assert.throws(() => createHomeWorker({ ...schedule, endAt: schedule.startAt }));
@@ -80,6 +82,61 @@ assert.ok((await direct.text()).includes('<meta name="robots" content="noindex" 
 assert.equal((await worker.fetch(new Request('https://promo.import-language.com/images/hero-pc-bf.webp'), env)).headers.get('Content-Type'), 'image/webp');
 console.log('OK emitted Worker: 36 boundary/alias/method cases, no-store, noindex, asset forwarding, query preservation');
 
+const original = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+assert.equal(fs.readFileSync(path.join(dist, 'index.html'), 'utf8'), original);
+const dec21 = Date.parse('2026-12-21T09:00:00+09:00');
+const dec28 = Date.parse('2026-12-28T09:00:00+09:00');
+const jan4 = Date.parse('2027-01-04T09:00:00+09:00');
+const winter = /** @type {const} */ ([
+  [dec21, dec28, 'christmas', 12780, 7560, 37, '12/28（月）'],
+  [dec28, jan4, 'newyear', 12980, 7360, 36, '1/4（月）'],
+]);
+assert.deepEqual(homeSchedule.map(p => [Date.parse(p.startAt), Date.parse(p.endAt), p.page,
+  p.offer.salePrice, p.offer.savings, p.offer.percent]), winter.map(row => row.slice(0, 6)));
+assert.throws(() => createHomeWorker([]));
+assert.throws(() => createHomeWorker([...homeSchedule].reverse()));
+assert.throws(() => createHomeWorker([homeSchedule[0], homeSchedule[0]]));
+const winterWorker = createVideoWorker(createHomeWorker(homeSchedule, () => serverNow), videoPaths);
+const baseline = createHomeWorker(schedule, () => serverNow);
+for (const boundary of [dec21, dec28, jan4]) {
+  for (const offset of [-1, 0, 1]) {
+    serverNow = boundary + offset;
+    const active = winter.find(([from, to]) => serverNow >= from && serverNow < to);
+    for (const alias of ['/', '/index', '/index.html']) {
+      for (const method of ['GET', 'HEAD']) {
+        const request = new Request('https://promo.import-language.com' + alias + '?utm_source=test', { method });
+        const response = await winterWorker.fetch(request, env);
+        assert.equal(response.status, 200);
+        assert.equal(response.headers.get('Cache-Control'), 'no-store');
+        assert.equal(response.headers.get('CDN-Cache-Control'), 'no-store');
+        const html = await response.text();
+        if (method === 'HEAD') assert.equal(html, '');
+        else if (!active) {
+          const reference = await (await baseline.fetch(request, env)).text();
+          // Before the start, only the timestamp of the next refresh differs.
+          assert.ok(html === (serverNow < dec21 ? reference.replace('const boundary = null;', 'const boundary = ' + dec21 + ';') : reference),
+            'Ordinary HTML must match the previous homepage');
+        } else {
+          const [, until, phase, price, savings, percent, date] = active;
+          assert.ok(html.includes('data-lp-variant="' + phase + '"'));
+          assert.ok(html.includes('const boundary = ' + until + ';'));
+          assert.ok(!html.includes('noindex') && !html.includes('{{'));
+          assert.ok(!html.includes('14,980') && !html.includes('5,360') && !html.includes('11/16'));
+          for (const [key, value] of Object.entries({
+            'price-plain': price.toLocaleString('ja-JP'), 'percent': String(percent),
+            'savings-yen': savings.toLocaleString('ja-JP') + '円', 'deadline-long': date + ' 午前9:00まで',
+          })) {
+            const values = [...html.matchAll(new RegExp('data-sale-' + key + '>([^<]*)<', 'g'))];
+            assert.ok(values.length >= 2 && values.every(m => m[1] === value), phase + ' ' + key);
+          }
+          assert.equal((html.match(/data-purchase-cta="/g) || []).length, 3);
+        }
+      }
+    }
+  }
+}
+console.log('OK winter: 54 boundary/alias/method cases, original HTML restored, no-store and initial prices');
+
 // Local ASSETS adapter: tests Worker logic without deploying to Cloudflare.
 const server = http.createServer(async (req, res) => {
   try {
@@ -88,14 +145,24 @@ const server = http.createServer(async (req, res) => {
     res.end(Buffer.from(await response.arrayBuffer()));
   } catch (error) { res.writeHead(500); res.end(error.message); }
 });
-await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
-const origin = `http://127.0.0.1:${server.address().port}`;
+await new Promise(resolve => server.listen(0, '127.0.0.1', () => resolve(undefined)));
+const address = server.address();
+assert.ok(address && typeof address !== 'string');
+const currentPrice = () => window['IMPORT_CURRENT_SALE'].salePrice;
+const origin = `http://127.0.0.1:${address.port}`;
 const chrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 let browser;
 try {
   browser = await chromium.launch(fs.existsSync(chrome) ? { executablePath: chrome } : {});
   for (const width of [320, 390, 1440]) {
-    for (const boundary of [start, end]) {
+    for (const [boundary, from, before, to, after] of /** @type {const} */ ([
+      [start, 'index', 14980, 'blackfriday', 11980],
+      [end, 'blackfriday', 11980, 'index', 14490],
+      [dec21, 'index', 14980, 'christmas', 12780],
+      [dec28, 'christmas', 12780, 'newyear', 12980],
+      [jan4, 'newyear', 12980, 'index', 14980],
+    ])) {
+      worker = boundary >= dec21 ? winterWorker : legacyWorker;
       serverNow = boundary - 1000;
       const context = await browser.newContext({ viewport: { width, height: 900 }, timezoneId: 'America/Los_Angeles' });
       const page = await context.newPage();
@@ -108,18 +175,28 @@ try {
       });
       const url = `${origin}/?utm_campaign=bf-home-fixture&gclid=fixture#bundle`;
       await page.goto(url, { waitUntil: 'load' });
-      const before = boundary === start ? 14980 : 11980;
-      assert.equal(await page.evaluate(() => window.IMPORT_CURRENT_SALE.salePrice), before);
-      assert.equal(await page.evaluate(() => document.body.dataset.lpVariant || 'index'), boundary === start ? 'index' : 'blackfriday');
+      assert.equal(await page.evaluate(currentPrice), before);
+      assert.equal(await page.evaluate(() => document.body.dataset.lpVariant || 'index'), from);
       serverNow = boundary;
       const navigation = page.waitForEvent('load');
       await page.clock.runFor(1100);
       await navigation;
       assert.equal(page.url(), url);
-      assert.equal(await page.evaluate(() => window.IMPORT_CURRENT_SALE.salePrice), boundary === start ? 11980 : 14490);
-      assert.equal(await page.evaluate(() => document.body.dataset.lpVariant || 'index'), boundary === start ? 'blackfriday' : 'index');
+      assert.equal(await page.evaluate(currentPrice), after);
+      assert.equal(await page.evaluate(() => document.body.dataset.lpVariant || 'index'), to);
       const ctas = await page.locator('[data-purchase-cta]').evaluateAll(els => els.map(el => el.href));
-      assert.equal(ctas.length, 6);
+      const isWinter = to === 'christmas' || to === 'newyear';
+      assert.equal(ctas.length, isWinter ? 3 : 6);
+      assert.equal(await page.locator('#winter').count(), isWinter ? 1 : 0);
+      if (isWinter) {
+        assert.equal(await page.locator('.sticky-cta a').getAttribute('href'), '#what');
+        assert.equal(await page.locator('#what video').count(), 3);
+        assert.equal(await page.locator('.nav-purchase').getAttribute('data-purchase-cta'), 'header_sticky');
+        assert.equal(await page.locator('.hat').isVisible(), to === 'christmas');
+        assert.equal(await page.locator('.fortune').isVisible(), to === 'newyear');
+        assert.ok((await page.locator('[data-sale-price-plain]').allTextContents()).every(v => v === after.toLocaleString('ja-JP')));
+        assert.match(await page.locator('#sticky-cd-days').innerText(), /^0[67]$/);
+      }
       for (const href of ctas) {
         const link = new URL(href);
         assert.equal(link.searchParams.get('lp_page'), '/');
@@ -132,7 +209,8 @@ try {
       await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));
       await restore;
       assert.equal(page.url(), url);
-      console.log(`OK homepage ${width}px ${boundary === start ? 'start' : 'end'}: live reload, wrong device clock, UTM/hash/CTA, restored tab`);
+      assert.equal(await page.evaluate(currentPrice), after);
+      console.log(`OK homepage ${width}px ${from} -> ${to}: live reload, wrong device clock, UTM/hash/CTA, restored tab`);
       await context.close();
     }
   }

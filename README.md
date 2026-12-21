@@ -61,14 +61,30 @@ node scripts/build-variants.js --check  # 生成物が最新か検査
 HERO_KEY_COPY="映像で忘れない" node scripts/verify-mobile-hero.js http://localhost:4173/toeic
 ```
 
-## Black Friday 版
+## 冬のセールと通常版への復帰
+
+Cloudflare Pages で `scripts/pages.config.js` の `home: 'scheduled'`、`scheduledPage: 'winter'` を公開すると、トップページ（`/`、`/index`、`/index.html`）だけがサーバーの時刻で切り替わります。時刻はすべて日本時間です。
+
+| 切替時刻 | 表示 | 完全版の表示価格 |
+| --- | --- | ---: |
+| 2026/12/21（月）午前9時 | クリスマス | 12,780円 |
+| 2026/12/28（月）午前9時 | 新春 | 12,980円 |
+| 2027/1/4（月）午前9時 | 通常版 | 14,980円 |
+
+期間と価格は `scripts/winter/build.js` で設定します。両セールのHTMLはビルド時にWorkerへ組み込み、個別の公開URLは作りません。期間外は元の `index.html` を使うため、終了時の再公開は不要です。開いたままのページは期限到達時に再読み込みし、広告パラメーターとハッシュを維持します。
+
+**Shopifyの販売価格は連動しません。** 公開前に、開始・切替・終了の各時刻の販売価格をShopify側でも確認してください。広告用の個別LPもこの切替の対象外です。
+
+- 事前検証は `node scripts/build-pages.js` の後に `node scripts/verify-home-schedule.mjs` を実行します。静的サーバーでは通常版のみ表示されます。
+- 途中で通常版に固定するには `home: 'index'` に変更し、再ビルドして公開します。Shopify側の価格と予約も別途確認してください。
+
+## Black Friday 版（過去の設定）
 
 `/blackfriday` は Black Friday 用の派生ページ（黒×金のテーマ、セール用の構成）。`index.html` は書き換えない。
 
 - 価格・期間は `scripts/variants.config.js` の `blackFridaySale`。**11,980円・11/20 18:00〜11/30 23:59 で設定**（2026-11-20更新、日本時間）。購入先の Shopify 商品の価格も同じ値にそろえる。
 - テーマは `scripts/variant-themes/blackfriday.css`。
-- `/` は `scripts/pages.config.js` の `home: 'scheduled'` で自動切替する。Cloudflare Pagesのリクエスト時刻で、11/20 18:00からBlack Friday版、12/1 0:00から通常版になる（日本時間）。期間は価格設定と共通。開いたままのページも期限到達時に再読み込みし、URL・広告パラメーター・ハッシュを維持する。
-- 自動切替は `node scripts/build-pages.js` が出力するPages Workerで動く。Pythonの静的サーバーや従来のVercel設定では動かない。`home: 'index'` にすると通常版固定、`'blackfriday'` にするとセール版固定に戻せる。仮値・不正な期間・古い生成HTMLはビルドエラーになる。
+- 以前のトップページの設定は `home: 'scheduled'`、`scheduledPage: 'blackfriday'` です。2026/11/20 18時から12/1 0時までの期間は終了しています。
 - `/` を切り替えている間、`verify-price-ladder.js` などトップの価格を前提にした検査は期待値が変わる。
 - 本番のドメイン以外（Cloudflare のプレビューやローカル）では、開始日時より前でもセール中の表示（11,980円・カウントダウン）になる（`salePreviewBeforeStart`）。本番のドメインでは開始日時どおりに切り替わる。
 - 通常版・派生版ともに、画像はHTMLからWebPを参照し、冒頭画像を優先して読み込む。本文の画像は遅延読み込みし、プレビュー動画は表示中に再生する。`images/` の PNG / JPEG を追加・差し替えたら `python3 scripts/tools/make-webp.py` を実行し、HTMLの参照先を対応するWebPに合わせる（要 Pillow。Cloudflare のビルドでは実行されない）。
